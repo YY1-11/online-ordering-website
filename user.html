@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinco HK</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://kit.fontawesome.com/1616c2d7a9.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div class="form">
+    <h1 id="title">Sign Up</h1>
+    <form>
+        <div class="input-group">
+            <div class="input-field" id="nameField">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" placeholder="Name" required>
+            </div>
+                    
+        <div class="input-field">
+            <i class="fa-solid fa-envelope"></i>
+            <input type="email" placeholder="Email" required>
+        </div>
+
+        <div class="input-field">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" placeholder="Password" minlength="8" autocomplete="current-password" required>
+        </div>
+        <p>Forgot Password <a href="#">Click Here</a></p>
+        </div>
+
+        <div class="btn-field">
+                <button type="button" id="signupBtn">Sign Up</button>
+                <button type="button" id="loginBtn" class="disable">Log In</button>
+        </div>
+            
+    </form>
+</div>
+
+<script>  
+
+let signupBtn = document.getElementById("signupBtn");
+let loginBtn = document.getElementById("loginBtn");
+let nameField = document.getElementById("nameField");
+let title = document.getElementById("title");
+
+loginBtn.onclick = function(){
+    nameField.style.maxHeight = 0;
+    title.innerHTML = "Log In";
+    signupBtn.classList.add("disable");
+    loginBtn.classList.remove("disable");
+}
+
+signupBtn.onclick = function(){
+    nameField.style.maxHeight = "60px";
+    title.innerHTML = "Sign Up";
+    signupBtn.classList.remove("disable");
+    loginBtn.classList.add("disable");
+}
+
+</script>
+</body>
+</html>
