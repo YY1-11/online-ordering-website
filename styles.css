@@ -178,9 +178,13 @@ form p a{
 
 
 #product1 .pro-container{
-    display:inline-block;
+    /* display:inline-block;
     padding-left: 50px;
-    padding-right: 50px;
+    padding-right: 50px; */
+
+    display:flex;
+    justify-content: center;
+    gap: 20px;
     
 }
 
@@ -374,3 +378,26 @@ form p a{
     cursor: pointer;
     background-color:#0093d0;
 }
+
+/* manage users page */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid black;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+thead {
+    background-color: #f2f2f2;
+} 
+
+
+
