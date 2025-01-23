@@ -9,9 +9,9 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     $email = $_POST["email"];
    
     try{
-        require_once'dbh.inc.php';
-        require_once'login_model.inc.php';
-        require_once'login_contr.inc.php';
+        require_once 'dbh.inc.php';
+        require_once 'login_model.inc.php';
+        require_once 'login_contr.inc.php';
 
           //error handlers
           $errors = [];
@@ -23,14 +23,13 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
           
 
           $result = get_user($pdo, $email);
-
+         
+    
           if(is_email_wrong($result)){
             $errors["login_incorrect"] = "incorrect login info";
-          }
-          
-          if(is_email_wrong($result) && is_password_wrong($pwd, $result["pwd"])){
-            $errors["login_incorrect"] = "incorrect login info";
-          }
+          }elseif (is_password_wrong($pwd, $result["pwd"])) {
+            $errors["login_incorrect"] = "Incorrect password.";
+        }
           
 
   
@@ -39,18 +38,18 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
           if($errors){
               $_SESSION["errors_login"] = $errors;
   
-              header("Location: ../signup.php");
+              header("Location: ../login.php");
               die();
   
           }
           
           
-
-
         session_regenerate_id(true);  
 
         $_SESSION["user_id"] = $result["id"];
         $_SESSION["user_firstName"] = htmlspecialchars($result["firstName"]);
+        $_SESSION["user_email"] = htmlspecialchars($result["email"]);
+     
 
         $_SESSION["last_regeneration"] = time();
         $_SESSION['is_admin'] = $user['is_admin'];

@@ -1,29 +1,27 @@
 <?php
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
+
 session_start();
 require_once 'includes/dbh.inc.php';
 
-// Check if the 'id' parameter is present in the URL and is a number
-if (isset($_GET['id']) && is_numeric($_GET['id'])) {
-    $product_id = (int)$_GET['id'];
+if (isset($_GET['id'])){
 
-    // Fetch the product from the database using the ID
+    $product_id = $_GET['id'];
+
     $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
-    $stmt->execute([$product_id]);
+    $stmt->execute([ $product_id]);
+
     $product = $stmt->fetch();
 
-    if (!$product) {
-        // If no product is found, handle the error
-        echo "Product not found.";
-        exit();
-    }
-} else {
-    // Handle case where ID is not valid
-    echo "Invalid product ID.";
-    exit();
+}else{
+    header("location: line.php");
 }
-// Continue displaying the product information on the page
 
 ?>
+
+
 
 
 <!DOCTYPE html>
@@ -49,7 +47,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
                 <li><a href="tempil.html">Tempil</a></li>
                 <li><a href="markal.html">Markal</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+                <li><a href="cart.php"><i class="fa-solid fa-cart-shopping"></i></a></li>
                 <li><a href="signup.php"><i class="fa-solid fa-user"></i></a></li>
             </ul>
         </div>
@@ -70,10 +68,13 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             $<?php echo htmlspecialchars($product['price'])?>
             </h3>
             <br>
-            <form action="add_to_cart.php" method="POST">
+            <form action="cart.php" method="POST">
                 <input type="hidden" name="product_id" value="<?php echo htmlspecialchars($product['id']); ?>">
-                <input type="number" name="quantity" value="1" min="1" required>
-                <button type="submit" class="normal">Add To Cart</button>
+                <input type="number" name="product_quantity" value="1" min="1" required>
+                <input type="hidden" name="product_name" value="<?php echo htmlspecialchars($product['name']); ?>">
+                <input type="hidden" name="product_price" value="<?php echo htmlspecialchars($product['price']); ?>">
+                <input type="hidden" name="product_image" value="<?php echo htmlspecialchars($product['image']); ?>">
+                <button type="submit" class="normal" name="add_to_cart">Add To Cart</button>
             </form>
 
             <button class="normal" onclick="window.location.href='contact.html';">Send Inquiry <i class="fa-solid fa-envelope"></i></button>
@@ -81,42 +82,7 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
             <span>
                 <?php echo htmlspecialchars($product['description'])?>
             </span>
-            <div class="reviews">
-                <h4>Reviews</h4>
-                <?php
-                $stmt = $pdo->prepare("SELECT r.*, u.firstName, u.lastName FROM reviews r JOIN users u ON r.user_id = u.id WHERE r.product_id = ? ORDER BY r.created_at DESC");    
-                $stmt->execute([$product['id']]);
-                $reviews = $stmt->fetchAll();
-
-                foreach ($reviews as $review) {
-                    echo "<div class='review'>";
-                    echo "<p>" . str_repeat("★", $review['rating']) . "</p>";
-                    echo "<p>" . htmlspecialchars($review['comment']) . "</p>";
-                    echo "<p>By: " . htmlspecialchars($review['firstName'].' '.$review['lastName']) . "</p>";
-                    echo "</div>";
-                    echo"<br>";
-                }
-                ?>
-            </div>
-
-            <div class="review-form">
-                <h4>Write a Review</h4>
-                <form action="submit_review.php" method="POST">
-                    <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
-                    <label for="rating">Rating:</label>
-                    <select name="rating" required>
-                        <option value="5">5 Stars</option>
-                        <option value="4">4 Stars</option>
-                        <option value="3">3 Stars</option>
-                        <option value="2">2 Stars</option>
-                        <option value="1">1 Star</option>
-                    </select>
-                    <label for="comment">Comment:</label>
-                    <textarea name="comment" required></textarea>
-                    <button type="submit">Submit Review</button>
-                </form>
-            
-
+        </div>
     </section>
 
 

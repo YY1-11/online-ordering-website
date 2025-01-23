@@ -38,7 +38,6 @@ require_once 'includes/login_view.inc.php';
     <script src="script.js"></script>
 
     <div class="form">
-        <h1 id="title">Log In</h1>
         <form action="includes/login.inc.php" method="post" class="login-form" name="loginForm">
             <div class="input-group">
 

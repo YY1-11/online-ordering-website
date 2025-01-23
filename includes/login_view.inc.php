@@ -1,7 +1,5 @@
 <?php
 
-
-
 declare(strict_types=1);
 
 ini_set('display_errors', 1);
@@ -16,7 +14,7 @@ function check_login_errors(){
         echo'<br>';
 
         foreach($errors as $error){
-            echo $error;
+            echo "<p class = 'errors'>$error</p>";
         }
 
         unset($_SESSION["errors_login"]);

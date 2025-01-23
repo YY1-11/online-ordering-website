@@ -379,25 +379,152 @@ form p a{
     background-color:#0093d0;
 }
 
-/* manage users page */
+/* error message*/
+.errors{
+    color: red;
+    font-size: 14px;
+    margin: 5px auto; /* Center horizontally */
+    padding: 0; /* Remove unnecessary padding */
+    text-align: center; /* Center text inside the element */
+    display: block; 
+    /* Removed vertical-align as it's not applicable with display: block */
+    /* To ensure it's below the input fields, you can use margin-top if needed */
+    margin-top: 10px;
+}
 
-table {
+
+/* cart*/
+
+
+
+.cart table {
     width: 100%;
-    border-collapse: collapse;
-}
-
-table, th, td {
-    border: 1px solid black;
-}
-
-th, td {
+    border-collapse:collapse;
+    margin-top: 30px;
     padding: 10px;
-    text-align: left;
+    margin-right: 10px;
+    
+
 }
 
-thead {
-    background-color: #f2f2f2;
-} 
+.cart .product-info{
+    display: flex;
+    flex-wrap: wrap;
+
+}
+
+.cart th{
+    text-align:left;
+    padding:5px 10px;
+    color: white;
+    background-color: #0078BD;
+
+}
+
+.cart td{
+    padding:10px 20px;
+
+}
+
+.cart td img{
+    width:80px;
+    height: 80px;
+    margin-right: 10px;
+}
+
+.cart td input{
+    width: 40px;
+    height: 30px;
+    padding: 5px;
+
+}
+
+.cart td a{
+    color:#0078BD;
+
+}
+
+.cart .remove-btn{
+    color:#0078BD;
+    text-decoration: none;
+    font-size: 14px;
+    background-color: none;
+    border: none;
+    width:30%;
+}
+
+.cart input:hover{
+    cursor: pointer;
+
+
+}
+
+.cart .edit-btn{
+    color:#0078BD;
+    text-decoration: none;
+    font-size: 15px;
+
+}
+
+.cart-total{
+    display:flex;
+    justify-content: flex-end;
+}
+
+.cart-total table{
+    width: 100%;
+    max-width: 500px;
+    border-top: 3px solid #0078BD;
+}
+
+td:last-child{
+    text-align: right;
+}
+
+th:last-child{
+    text-align: right;
+}
+
+.checkout-container{
+    display:flex;
+    justify-content: flex-end;
+}
 
 
 
+.checkout-container input.normal{
+    background-color: #0078BD;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+    margin-top: 30px;
+    padding: 10px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 5px;
+
+}
+
+.checkout-container .normal:hover{
+    background-color:#0093d0;
+}
+   
+
+/* checkout */
+
+#checkout-form .checkout-small-element {
+    border-color: black;
+    border-width: 1px;
+}
+
+
+.cart-quantity{
+    background-color: #0078BD;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 50%;
+    margin: -5px;
+    font-size: 1rem ;
+}
+    

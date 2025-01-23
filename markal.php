@@ -1,3 +1,18 @@
+<?php
+
+require_once 'includes/dbh.inc.php';
+
+$sql = "SELECT * FROM products WHERE status ='active' AND category_id = 2";
+
+$statement = $pdo->prepare($sql);
+$statement->execute();
+$products = $statement->fetchAll(PDO::FETCH_ASSOC);
+
+
+?>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,82 +32,85 @@
             <ul id="navbar">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About us</a></li>
-                <li><a href="line.html">Line Seiki</a></li>
-                <li><a class = "active" href="tempil.html">Tempil</a></li>
-                <li><a href="markal.html">Markal</a></li>
+                <li><a href="line.php">Line Seiki</a></li>
+                <li><a href="tempil.php">Tempil</a></li>
+                <li><a class = "active" href="markal.php">Markal</a></li>
                 <li><a href="contact.html">Contact</a></li>
-                <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
+                <li><a href="cart.php"><i class="fa-solid fa-cart-shopping"></i></a></li>
                 <li><a href="signup.php"><i class="fa-solid fa-user"></i></a></li>
             </ul>
         </div>
     </section>
 
-    <section id="page-header2">
-        <h1>Tempil</h1>
+    <section id="page-header3">
+        <h1>Markal</h1>
     
     </section>
 
     <section id="box"> 
-        <p>Tempil is the market leader of the art temperature indicator technology. They have developed a
-             wide range of temperature measurement products to meet the needs of applications requiring 
-             accurate temperature measurement and temperature control.</p>
+        <p>Markal is the global leader in high-performance, hand-held industrial marking products, 
+            they produce and sell high-performance industrial markers for the all industries.
+
+        </p>
     </section>
 
     <section id="product1" class="section-p1">
+        <?php foreach ($products as $product): ?>
+            <div class="pro-container">
+                <div class="pro" onclick="window.location.href='ElectroCounter.php?id=<?php echo $product['id'];?>';" >
+                    <img src="<?php echo $product['image'];?>" alt="" >
+               
+                    <div class="des">
+                        <h4><?php echo htmlspecialchars($product['name']);?></h4>
+                        <h4><?php echo number_format($product['price'], 2); ?></h4>
+                    </div>
+                </div> 
+        <?php endforeach; ?>
+        
+    
+
+    <!-- <section id="product1" class="section-p1">
         <div class="pro-container">
-            <div class="pro" onclick="window.location.href='temppen.html';">
-                <img src="img/tempil/tempilstik.png" alt="">
+            <div class="pro" onclick="window.location.href='paintstik.html';">
+                <img src="img/markal/paintstik.png" alt="">
                
                 <div class="des">
                     <br>
                     <br>
-                    <h4>Temperature Indicator</h4>
+                    <h4>B Paintstik</h4>
                     <h4>$300</h4>
                 </div>
             </div>
         </div>
 
         <div class="pro-container">
-            <div class="pro" onclick="window.location.href='bloxide.html';">
-                <img src="img/tempil/bloxide.png" alt="">
+            <div class="pro" onclick="window.location.href='quik.html';">
+                <img src="img/markal/quikstik.png" alt="">
                
                 <div class="des">
                     <br>
                     <br>
-                    <h4>Bloxide Weldable Primer</h4>
+                    <h4>Quik Stik</h4>
                     <h4>$300</h4>
                 </div>
             </div>
         </div>
 
         <div class="pro-container">
-            <div class="pro" onclick="window.location.href='strip.html';">
-                <img src="img/tempil/strip.png" alt="">
+            <div class="pro" onclick="window.location.href='ht.html';">
+                <img src="img/markal/ht.png" alt="">
                
                 <div class="des">
                     <br>
                     <br>
-                    <h4>Thermax Level Strip Indicators</h4>
-                    <h4>$300</h4>
-                </div>
-            </div>
-        </div>
-
-        <div class="pro-container">
-            <div class="pro" onclick="window.location.href='paint.html';">
-                <img src="img/tempil/paint.png" alt="">
-               
-                <div class="des">
-                    <br>
-                    <br>
-                    <h4>Pyromark High Temperature Paint</h4>
+                    <h4>Pro Line HT</h4>
                     <h4>$300</h4>
                 </div>
             </div>
         </div>
 
 
-    </section>
+    </section> -->
 
     <footer class="section-p1">
         <div class = "col">

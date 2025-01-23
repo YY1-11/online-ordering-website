@@ -1,6 +1,7 @@
 <?php
 
 require_once 'includes/dbh.inc.php';
+require_once('layouts/header.php');
 
 $sql = "SELECT * FROM products WHERE status ='active' AND category_id = 1";
 
@@ -12,33 +13,6 @@ $products = $statement->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tinco HK</title>
-    <script src="https://kit.fontawesome.com/1616c2d7a9.js" crossorigin="anonymous"></script>
-
-    <link rel="stylesheet" href="styles.css"/>
-</head>
-<body>
-    <section id="header">
-        <a href="#"><img src="img/logo.png" width="300" class="logo" alt=""></a>
-
-        <div>  
-            <ul id="navbar">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About us</a></li>
-                <li><a class = "active" href="line.php">Line Seiki</a></li>
-                <li><a href="tempil.html">Tempil</a></li>
-                <li><a href="markal.html">Markal</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="cart.html"><i class="fa-solid fa-cart-shopping"></i></a></li>
-                <li><a href="logout.php"><i class="fa-solid fa-user"></i></a></li>
-            </ul>
-        </div>
-    </section>
 
     <section id="page-header">
         <h1>Line Seiki</h1>

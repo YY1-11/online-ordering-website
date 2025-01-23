@@ -1,4 +1,4 @@
-<a?php
+<?php
 
 require_once 'includes/config_session.inc.php';
 require_once 'includes/signup_view.inc.php';
@@ -40,7 +40,6 @@ require_once 'includes/signup_view.inc.php';
     <script src="script.js"></script>
 
     <div class="form">
-        <h1 id="title">Sign Up</h1>
         <form action="includes/signup.inc.php" method="post" class="signup-form" name="signupForm">
             
             <div class="input-group">
@@ -70,7 +69,7 @@ require_once 'includes/signup_view.inc.php';
 
             <div class="btn-field">
                 <button type="submit" id="signupBtn">Sign Up</button>
-                <!-- <button type="submit" id="loginBtn" >Log In</button> -->
+                
                 <a href="login.php" id="loginBtn">Log In</a>
 
             </div>
