@@ -3,6 +3,8 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
+require_once 'layouts/header.php';
+
 session_start();
 require_once 'includes/dbh.inc.php';
 
@@ -17,41 +19,10 @@ if (isset($_GET['id'])){
 
 }else{
     header("location: line.php");
+    
 }
 
 ?>
-
-
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tinco HK</title>
-    <script src="https://kit.fontawesome.com/1616c2d7a9.js" crossorigin="anonymous"></script>
-
-    <link rel="stylesheet" href="styles.css"/>
-</head>
-<body>
-    
-    <section id="header">
-        <a href="#"><img src="img/logo.png" width="300" class="logo" alt=""></a>
-
-        <div>  
-            <ul id="navbar">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About us</a></li>
-                <li><a class = "active" href="line.php">Line Seiki</a></li>
-                <li><a href="tempil.html">Tempil</a></li>
-                <li><a href="markal.html">Markal</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="cart.php"><i class="fa-solid fa-cart-shopping"></i></a></li>
-                <li><a href="signup.php"><i class="fa-solid fa-user"></i></a></li>
-            </ul>
-        </div>
-    </section>
 
     <section id="prodetails" class="section-p1">
         <div class="single-image">
@@ -74,7 +45,7 @@ if (isset($_GET['id'])){
                 <input type="hidden" name="product_name" value="<?php echo htmlspecialchars($product['name']); ?>">
                 <input type="hidden" name="product_price" value="<?php echo htmlspecialchars($product['price']); ?>">
                 <input type="hidden" name="product_image" value="<?php echo htmlspecialchars($product['image']); ?>">
-                <button type="submit" class="normal" name="add_to_cart">Add To Cart</button>
+                <button type="submit" class="normal add-cart-btn" name="add_to_cart" data-product-id ="<?php echo $product['id'];?>">Add To Cart</button>
             </form>
 
             <button class="normal" onclick="window.location.href='contact.html';">Send Inquiry <i class="fa-solid fa-envelope"></i></button>
@@ -86,7 +57,28 @@ if (isset($_GET['id'])){
     </section>
 
 
-    <script src="script.js"></script>
+    <script>
+        $(document).ready(function(){
+            //add to cart function
+            $('.add-cart-btn').click(function(){
+                let product_id = $(this).data('product-id');
+                $.ajax({
+                    url: "includes/add-to-cart.php",
+                    type: "POST",
+                    data:{
+                        product_id:product_id
+                    },
+                    dataType: "json",
+                    success: function(response){
+                        alert("Added to cart successfully");
+                    }
+                })
+
+                alert(product_id);
+            })
+        });
+       
+    </script>
 </body>
 </html>
 

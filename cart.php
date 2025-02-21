@@ -1,111 +1,16 @@
 <?php
-require_once('layouts/header.php');
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+error_reporting(E_ALL);
 
+require_once 'classes/cartContr.class.php';
 
-if(isset($_POST['add_to_cart'])){
+$cartContr =  new cartContr;
+$cartContr->request();
 
-    //if user already add product
-    if(isset($_SESSION['cart'])){
-        
-        $products_array_ids = array_column($_SESSION['cart'], "product_id"); //return array with all product id
-        //if product already in cart or not 
-        if (!in_array($_POST['product_id'], $products_array_ids )){
-
-            $product_id = $_POST['product_id'];
-            
-        
-            $product_array = array(
-                'product_id' => $_POST['product_id'],
-                'product_name' => $_POST['product_name'],
-                'product_image'=> $_POST['product_image'],
-                'product_price' => $_POST['product_price'],
-                'product_quantity' => $_POST['product_quantity']
-    
-            );
-            
-            $_SESSION['cart'][$_POST['product_id']] = $product_array;
-
-        }else{
-
-            echo '<script>alert("product was already added");</script>';
-          
-
-        }
-    
-    
-    
-    
-    //if is first product
-    }else{
-        $product_id = $_POST['product_id'];
-        $product_name = $_POST['product_name'];
-        $product_image = $_POST['product_image'];
-        $product_price = $_POST['product_price'];
-        $product_quantity = $_POST['product_quantity'];
-
-        $product_array = array(
-            'product_id' => $product_id,
-            'product_name' => $product_name,
-            'product_image'=> $product_image,
-            'product_price' => $product_price,
-            'product_quantity' => $product_quantity
-
-        );
-
-        $_SESSION['cart'][$_POST['product_id']] = $product_array;
-    
-    }
-
-    
-    calculateTotal();
-
-
-    //remove product from cart
-}elseif(isset($_POST['remove_product'])){
-    
-    $product_id = $_POST['product_id'];
-    unset($_SESSION['cart'][$product_id]);
-
-    calculateTotal();
-
-}elseif(isset($_POST['edit_quantity'])){
-
-//get id and qty from form
-    $product_id = $_POST['product_id'];
-    $product_quantity = $_POST['product_quantity'];
-
-    //get product array from the session
-    $product_array = $_SESSION['cart'][$product_id];
-    
-    //update product qty
-    $product_array['product_quantity'] = $product_quantity;
-
-    //return array back inside session
-    $_SESSION['cart'][$product_id] = $product_array;
-
-    calculateTotal();
-
-}
-
-function calculateTotal(){
-
-    $total_price = 0;
-    $total_quantity = 0;
-
-    foreach($_SESSION['cart']as $key => $value){
-        $product = $_SESSION['cart'][$key];
-
-        $price = $product['product_price'];
-        $quantity = $product['product_quantity'];
-
-        $total_price = $total_price + ($price * $quantity);
-        $total_quantity = $total_quantity + $quantity; 
-    }
-
-    $_SESSION['total'] = $total_price;
-    $_SESSION['quantity'] = $total_quantity;
-}
-
+$items = $cartContr->getAll();
+$itemCount = $cartContr->getCount();
+$total = $cartContr->getTotal();
 
 ?>
 
@@ -121,18 +26,20 @@ function calculateTotal(){
                 <th>Quantity</th>
                 <th>Subtotal</th>
             </tr>
+            <?php if(!empty($items)){ 
 
-            <?php foreach($_SESSION['cart'] as $key => $value){?>
+             foreach($items as $item){?>
             <tr>
                 <td>
                     <div class = "product-info">
-                        <img src="img/../<?php echo $value['product_image'];?>"/>
                         <div>
-                            <p><?php echo $value['product_name'];?></p>
-                            <small><span>$</span><?php echo $value['product_price'];?></small>
+                           <img src="admin/<?=$item->getImage()?>" >
+                            <p><?=$item->getName()?></p>
+                            <br>
+                            <small><span>$</span><?=$item->getPrice()?></small>
                             <br>
                             <form method="POST" action="cart.php">
-                                <input type="hidden" name="product_id" value="<?php echo $value['product_id']?>"/>
+                                <input type="hidden" name="product_id" value="<?=$item->getId()?>"/>
                                 <input type="submit" name="remove_product" class="remove-btn" value="Remove"/>
                             </form>
                         </div>
@@ -141,8 +48,8 @@ function calculateTotal(){
                 <td>
                     
                     <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="<?php echo $value['product_id']?>"/>
-                        <input type="number" name="product_quantity" value="<?php echo $value['product_quantity'];?>"/>
+                        <input type="hidden" name="product_id" value="<?=$item->getId()?>"/>
+                        <input type="number" name="product_quantity" value="<?=$item->getQuantity()?>"/>
                         <input type="submit" class = "edit-btn" value="Edit" name="edit_quantity"/>
                     </form>
 
@@ -151,10 +58,14 @@ function calculateTotal(){
                 </td>
                 <td>
                     <span>$</span>
-                    <span class = "product-price"><?php echo $value['product_quantity'] * $value['product_price'];?></span>
+                    <span class = "product-price"><?php echo $itemTotal = $item->getQuantity() * $item->getPrice();?></span>
                 </td>
             </tr>
 
+            <?php } 
+             }else { ?>
+                <p>There are no items in the shopping cart, <a href="productPage.php?category=1">start shopping</a></p>
+                
             <?php } ?>
         </table>
 
@@ -163,8 +74,10 @@ function calculateTotal(){
             <table>
                 <tr>
                     <td>Total</td>
-                    <td>$<?php echo $_SESSION['total'];?></td>
+                <?php if($itemCount){ ?>
+                    <td>$<?=$total?></td>
                 </tr>
+                <?php } ?>
             </table>
         </div>
 

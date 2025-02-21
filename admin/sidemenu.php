@@ -5,13 +5,13 @@ ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
 session_start();
-require_once('../includes/dbh.inc.php');
+
+require_once '../includes/autoloader.inc.php';
 
 if(!isset($_SESSION['user_id'])||$_SESSION['is_admin']!=1){
     header("location:../login.php");
     exit();
 }
-
 ?>
 
 
@@ -24,6 +24,8 @@ if(!isset($_SESSION['user_id'])||$_SESSION['is_admin']!=1){
     <script src="https://kit.fontawesome.com/1616c2d7a9.js" crossorigin="anonymous"></script>
 
     <link rel="stylesheet" href="admin.css"/>
+   
+
 </head>
 <body>
 
@@ -31,7 +33,7 @@ if(!isset($_SESSION['user_id'])||$_SESSION['is_admin']!=1){
         <aside>
             <div class="top">
                 <div class="logo">
-                    <img src="../img/small_logo.png">
+                    <img src="img/small_logo.png">
                     <h2>Tinco HK</h2>
                 </div>
                 <div class="close" id="close-btn">
@@ -46,9 +48,9 @@ if(!isset($_SESSION['user_id'])||$_SESSION['is_admin']!=1){
                 </a>
          
             
-                <a href="customer.php">
+                <a href="users.php">
                 <i class="fa-solid fa-users"></i>
-                <h3>Customers</h3>
+                <h3>Users</h3>
                 </a>
             
       

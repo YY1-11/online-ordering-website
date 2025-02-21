@@ -1,71 +1,74 @@
 <?php
-require_once 'includes/config_session.inc.php';
-require_once 'includes/signup_view.inc.php';
-require_once 'includes/login_view.inc.php';
+
+require_once __DIR__ . '/includes/login.inc.php';
+require_once 'layouts/header.php';
+
+//return error messages
+if(isset($_GET['error'])){
+    $error = $_GET['error'];
+
+    switch($error){
+        case 'stmtfailed':
+            $errorStmt =  "Please try again";
+            break;
+
+        case 'wrongpassword':
+            $errorPass =  "Incorrect Password";
+            break;
+
+        case 'usernotfound':
+            $errorEmail =  "Email not registered";
+            break;  
+
+    }
+    
+}
+
+if(isset($_GET['signup'])){
+    $success = $_GET['signup'];
+}
+
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tinco HK</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://kit.fontawesome.com/1616c2d7a9.js" crossorigin="anonymous"></script>
-</head>
-
-<body>
-
-    <section id="header">
-        <a href="#"><img src="img/logo.png" width="300" class="logo" alt=""></a>
-
-        <div>
-            <ul id="navbar">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About us</a></li>
-                <li><a href="line.php">Line Seiki</a></li>
-                <li><a href="tempil.html">Tempil</a></li>
-                <li><a href="markal.html">Markal</a></li>
-                <li><a href="contact.html">Contact</a></li>
-                <li><a href="cart.php"><i class="fa-solid fa-cart-shopping"></i></a></li>
-                <li><a class="active" href="login.php"><i class="fa-solid fa-user"></i></a></li>
-            </ul>
-        </div>
-    </section>
-
-
-    <script src="script.js"></script>
+<link rel="stylesheet" href="styles.css"/>
 
     <div class="form">
-        <form action="includes/login.inc.php" method="post" class="login-form" name="loginForm">
+        <form action="includes/login.inc.php" method="POST" class="login-form" name="loginForm">
             <div class="input-group">
-
+                <p style="color:green;"><?php if(isset($success)){echo 'Signup success! Please log in here to continue.';}?></p>
                 <div class="input-field">
                     <i class="fa-solid fa-envelope"></i>
-                    <input type="email" name="email" placeholder="Email">
+                    <input type="email" name="email" placeholder="Email" required>
                 </div>
+                <p style="color:red;" class="error"><?php if(isset($errorEmail)){echo $errorEmail;}?></p>
 
                 <div class="input-field">
                     <i class="fa-solid fa-lock"></i>
-                    <input type="password" name="pwd" placeholder="Password">
+                    <input type="password" name="pwd" placeholder="Password" required>  
                 </div>
+                <p style="color:red;" class="error"><?php if(isset($errorPass)){echo $errorPass;}; if(isset($errorStmt)){echo $errorStmt;};?></p>
 
             </div>
 
             <div class="btn-field">
-                <button type="submit" id="loginBtn">Log in</button>
-                <a href="signup.php" id="signupBtn" >Sign Up</a>
+                <button type="submit" name="submit" id="loginBtn" class="btns">Log in</button>
+                <a href="signup.php" id="signupBtn" class="btns">Sign Up</a>
             </div>
 
         </form>
     </div>
 
-    <?php
-    check_login_errors();
-    ?>
-
     
 </body>
 
 </html>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function(){
+     //fade out error message
+      setTimeout(function(){
+          $(".error").fadeOut("slow");
+      }, 1000);
+  });
+</script>

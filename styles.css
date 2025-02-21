@@ -116,9 +116,10 @@ form p a{
     width: 100%;
     display: flex;
     justify-content: space-between;
+
 }
 
-.btn-field button{
+.btn-field .btns{
     flex-basis: 48%;
     background: #0078BD;
     color: #fff;
@@ -127,8 +128,13 @@ form p a{
     border: 0;
     outline: 0;
     cursor: pointer;
-    transition: background 1s;
+    width: 100px;
+    padding: 10px;
+    text-decoration: none;
+  
 }
+
+
 
 .input-group{
     height: 280px;
@@ -140,11 +146,12 @@ form p a{
     color: #555;
 }
 
+
+
 /* Line Seiki */
 
 
 #page-header{
-    background-image: url("img/line/lineseiki.png");
     height: 60vh;
     width: 100%;
     background-size: cover;
@@ -178,13 +185,14 @@ form p a{
 
 
 #product1 .pro-container{
-    /* display:inline-block;
+    margin-left: 40px;
+    display:inline-block;
     padding-left: 50px;
-    padding-right: 50px; */
-
-    display:flex;
+    padding-right: 50px;
+    margin-top: 50px;
+    /* display:flex; */
     justify-content: center;
-    gap: 20px;
+    /* gap: 20px;  */
     
 }
 
@@ -200,6 +208,12 @@ form p a{
     transition: 0.2s ease;
     
     
+}
+
+#product1 .pro a{
+    text-decoration: none;
+    color: black;
+
 }
 
 #product1 .pro:hover{
@@ -383,35 +397,52 @@ form p a{
 .errors{
     color: red;
     font-size: 14px;
-    margin: 5px auto; /* Center horizontally */
-    padding: 0; /* Remove unnecessary padding */
-    text-align: center; /* Center text inside the element */
+    margin: 5px auto;
+    padding: 0; 
+    text-align: center; 
     display: block; 
-    /* Removed vertical-align as it's not applicable with display: block */
-    /* To ensure it's below the input fields, you can use margin-top if needed */
     margin-top: 10px;
 }
 
 
 /* cart*/
 
-
-
 .cart table {
     width: 100%;
     border-collapse:collapse;
     margin-top: 30px;
     padding: 10px;
-    margin-right: 10px;
-    
+   
 
 }
 
 .cart .product-info{
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
 
 }
+
+.cart img {
+    width: 130px;
+    height: auto;
+    margin-right: 15px;
+    float: left;
+}
+
+.cart p{
+    float:left;
+}
+
+.cart .product-details {
+    flex: 1;
+}
+
+/* .cart .product-info div{
+   width:270px;
+   height:160px;
+
+} */
 
 .cart th{
     text-align:left;
@@ -425,12 +456,12 @@ form p a{
     padding:10px 20px;
 
 }
-
+/* 
 .cart td img{
-    width:80px;
-    height: 80px;
+    width:120px;
+    height: auto;
     margin-right: 10px;
-}
+} */
 
 .cart td input{
     width: 40px;
@@ -509,15 +540,6 @@ th:last-child{
 .checkout-container .normal:hover{
     background-color:#0093d0;
 }
-   
-
-/* checkout */
-
-#checkout-form .checkout-small-element {
-    border-color: black;
-    border-width: 1px;
-}
-
 
 .cart-quantity{
     background-color: #0078BD;
@@ -527,4 +549,305 @@ th:last-child{
     margin: -5px;
     font-size: 1rem ;
 }
+   
+
+/* checkout */
+
+.checkoutForm {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 80px;
+    height: 800px;
+   
+}
+
+#checkout-form {
+    min-height: 600px;
+    background-color: #f0f0f0;
+    padding: 20px 30px;
+    border-radius: 10px;
+    width: 670px;
+    height: auto;
+    position: relative;
+}
+
+.order-summ {
+    background-color: #f0f0f0;
+    padding: 30px;
+    border-radius: 10px;
+    height: fit-content;
+    width: 500px;
+}
+
+.input-field2 {
+    margin: 15px 0;
+    min-height: 50px;
+}
+
+.input-field2 input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.input-field2 label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+#checkout-form p{
+    text-align: left;
+    font-size: 18px;
+
+}
+.order-summ table{
+    margin-top: 20px;
+    border-collapse: collapse;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.order-summ table td, .order-summ table th{
+    padding: 12px;
+}
+
+.order-summ table tr{
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.iorder-summ table thead{
     
+    background-color: rgb(152, 206, 239);
+}
+.order-summ table thead td{
+    color:rgb(29, 58, 76);
+}
+
+/* your account  */
+
+.title h1{
+    margin-top: 1rem;
+    color: black;
+    font-size: 30px;
+    text-align: left;
+    margin-left: 20px;
+}
+.info{
+    display: flex;
+    justify-content: space-between;
+}
+.account-info{
+    width: 500px;
+    background-color:#f0f0f0 ;
+    margin-left: 20px;
+    border-radius: 10px;
+    margin-top: 1rem;
+    padding: 20px;
+    margin-bottom: 2rem;
+}
+
+.account-info .account-box{
+    margin-top: 1rem;
+    width: 480px;
+    height: 100px;
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+.account-box input{
+    flex: 1;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+    height: 40px;
+    margin-right: 70px;
+    margin-left: 1rem;
+}
+
+
+.account-box button{
+    margin-right: 2rem;
+    width: 50px;
+    height: 30px;
+    border: none;
+    background-color: #8099a7;
+    border-radius: 28px;
+    cursor: pointer;
+    color: white;
+}
+
+.info .btn-field{
+    margin-left:20px;
+    width: 200px;
+}
+
+.orders-table{
+    width: 800px;
+    margin-right: 2rem;
+    background-color:#f0f0f0;
+    border-radius: 10px;
+    margin-top: 1rem;
+    padding: 20px;
+}
+
+.orders-table table{
+    padding: 10px;
+    width: 100%;
+    text-align: center;
+}
+.orders-table table thead th{
+    font-size: 16px;
+}
+.orders-table table tbody td{
+    height: 2.8rem;
+    border-bottom: 1px solid #b0c2cf;
+    color: black;
+    text-align: center;
+    font-size: 14px;
+}
+.orders-table table tbody td a{
+    color:#0078BD;
+    text-decoration:none;
+}
+
+/* change password */
+
+.changePass-btn .btn-field{
+    justify-content: center;
+}
+
+/* invoice  */
+
+ul{
+    list-style-type: none;
+}
+ul li{
+    margin: 2px 0;
+}
+
+.text-end{
+    text-align: right;
+}
+
+.text-center{
+    text-align: center;
+}
+
+.text-start{
+    text-align: left;
+}
+.text-bold{
+    font-weight: 700;
+}
+.hr{
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+
+}
+
+.border-bottom{
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+body{
+    font-size: 14px;
+}
+.invoice-wrapper{
+    min-height: 100vh;
+    background-color: rgba(0, 0, 0, 0.1);
+    padding-top: 20px;
+    padding-bottom: 20px;
+    position: relative;
+}
+.invoice{
+    max-width: 850px;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 70px;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 5px;
+    min-height: 920px;
+    background-color: white;
+    padding-bottom: 100px;
+}
+.invoice-head-top-left img{
+    width: 250px;
+
+}
+
+.invoice-head-top-right h3{
+    font-weight: 500;
+    font-size: 27px;
+}
+
+
+.invoice-head-middle, .invoice-head-bottom{
+    padding:16px 0;
+    width: 400px;
+
+}
+
+.invoice-body{
+    overflow: hidden;
+}
+
+.invoice-body table{
+    margin-top: 20px;
+    border-collapse: collapse;
+    border-radius: 4px;
+    width: 100%;
+}
+
+.invoice-body table td, .invoice-body table th{
+    padding: 12px;
+}
+
+.invoice-body table tr{
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.invoice-body table thead{
+    background-color: rgb(152, 206, 239);
+}
+.invoice-body table thead td{
+    color:rgb(29, 58, 76);
+}
+
+.invoice-body-info-item{
+    display: grid;
+    grid-template-columns: 80% 20%;
+}
+
+.invoice-body-info-item .info-item-td{
+    padding: 12px;
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+.invoice .invoice-foot{
+    margin-top: 10px;
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding: 0 20px;
+    margin-bottom: 20px;
+
+}
+
+.invoice-foot p{
+    font-size: 12px;
+}
+
+.invoice-head-top, .invoice-head-middle, .invoice-head-bottom{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding-bottom: 10px;
+}
+
+
+
+
