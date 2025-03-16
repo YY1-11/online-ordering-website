@@ -30,30 +30,6 @@ $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
     
     <style>
 
-        /* @page{
-            size: A4;
-            margin: 0;
-        } */
-        /* @media print {
-            * {
-                -webkit-print-color-adjust: exact !important;
-                print-color-adjust: exact !important;
-            }
-            
-            .invoice-wrapper {
-                width: 210mm;
-                height: 297mm;
-                margin: 0;
-                padding: 20mm;
-            }
-            
-            table {
-                page-break-inside: auto;
-                border-collapse: collapse !important;
-            }
-        } */
-
-
         ul{
             list-style-type: none;
         }

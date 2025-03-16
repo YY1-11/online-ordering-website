@@ -8,24 +8,24 @@ class LoginContr extends Login{
     public function loginUser(){
         
         if($this->is_input_empty() == false){
-            // echo empty input
+            //if input is empty 
             header("location: ../signup.php?error=emptyinput");
             exit();
         }
-       
+        //call the getuser function in login.class.php
         $this->getUser(  $this->email,  $this->pwd);
 
         
     }
 
     public function __construct($pwd, $email){
-       
         $this->pwd = $pwd;
         $this->email = $email;
     }
 
 
     private function is_input_empty(){
+        //check if input is empty
         if(empty($this->email) || empty($this->pwd)){
             $result = false;
         }else{

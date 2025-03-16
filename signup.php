@@ -3,7 +3,6 @@ ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
 
-require_once __DIR__ . '/includes/signup.inc.php';
 require_once __DIR__ . '/layouts/header.php';
 
 //return error messages
@@ -35,26 +34,11 @@ if(isset($_GET['error'])){
             $invalidpassword =  "Password must contain at least 8 characters, at least one uppercase, at least one lowercase, at least one digit.";
             break; 
 
-        // case 'pwd_one_digit':
-        //     $pwd_one_digit =  "Password must have at least one digit";
-        //     break; 
-
-        // case 'pwd_lowercase':
-        //     $pwd_lowercase =  "Password must have at least one lowercase letter";
-        //     break; 
-
-        // case 'pwd_uppercase':
-        //     $pwd_uppercase =  "Password must have at least one uppercase letter";
-        //     break; 
     }
     
 }
 
 ?>
-
-
-
-    <script src="script.js"></script>
 
     <div class="form">
         <form action="includes/signup.inc.php" method="POST" class="signup-form" name="signupForm">

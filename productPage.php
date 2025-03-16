@@ -8,7 +8,7 @@ list($background, $title, $description) = $productPage->displayInfo();
 
 ?>
 
-    <section id="page-header" style="background-image: url('<?=$background?>')">
+    <section id="page-header" style="background-image: linear-gradient( rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4) ),url('<?=$background?>')">
         <h1><?= htmlspecialchars(string:$title)?></h1>
     </section>
 
@@ -36,18 +36,9 @@ list($background, $title, $description) = $productPage->displayInfo();
         </div>
         <?php endforeach ?>
     </section>
-
-    <footer class="section-p1">
-        <div class = "col">
-            <img src="img/logo.png" alt="">
-            <h4>Contact</h4>
-            <p><strong>Address: </strong> skjfbjfbwiefbiwuefb</p>
-            <p><strong>Hours: </strong>wjefnwjfwuefbwuiefb</p>
-            <p><strong>Phone: </strong>wjebfjkwebfkwejbfkwjef</p>
-        </div>
-
-        <div class="col"></div>
     
-    </footer>
-</body>
+    <?php require_once 'layouts/footer.html';?>
+
+    </body>
+
 </html>

@@ -6,7 +6,7 @@ error_reporting(E_ALL);
 
 session_start();
 
-require_once '../includes/autoloader.inc.php';
+// require_once '../includes/autoloader.inc.php';
 
 if(!isset($_SESSION['user_id'])||$_SESSION['is_admin']!=1){
     header("location:../login.php");
@@ -71,10 +71,6 @@ if(!isset($_SESSION['user_id'])||$_SESSION['is_admin']!=1){
                 <h3>Products</h3>
                 </a>
 
-                <a href="add_product.php">
-                <i class="fa-solid fa-plus"></i>
-                <h3>Add New Product</h3>
-                </a>
 
                 <a href="../includes/logout.inc.php">
                 <i class="fa-solid fa-arrow-right-from-bracket"></i>

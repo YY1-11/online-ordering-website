@@ -116,6 +116,7 @@ b{
 
 aside{
     height: 100vh;
+   
 
 }
 
@@ -281,6 +282,7 @@ main .insights svg circle{
 main .recent-orders{
     margin-top: 2rem;
 
+
 }
 
 main .recent-orders h2{
@@ -295,6 +297,7 @@ main .recent-orders table{
     text-align: center;
     box-shadow: var(--box-shadow);
     transition: all 300ms ease;
+    
 }
 
 main .recent-orders table:hover{
@@ -333,80 +336,6 @@ main table tbody tr:last-child{
 
 }
 
-main .products-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 1rem; 
-}
-
-main .add-product{
-    margin-top: 0.7rem;
-    margin-bottom: 0.7rem;
-    padding: 1.4rem var(--card-padding);
-    border-radius: var(--border-radius-3);
-    box-shadow: none;
-    transition: all 300ms ease;
-    background-color: transparent;
-    border: 2px dashed var(--color-primary);
-    color: var(--color-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 130px;
-    height: 30px;
-}
-
-main .add-product:hover{
-    cursor: pointer;
-    box-shadow: var(--box-shadow);
-   
-}
-
-main  .add-product div {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-}
-
-main .add-product h3{
-    font-weight: 500;
-}
-
-main .on{
-    display:block;
-}
-
-main .hide{
-    display:none;
-}
-
-main .add_new{
-    width:500px;
-    height: 300px;
-    background-color: #c0deed;
-    position: absolute;
-    padding: 6px;
-    box-shadow: var(--box-shadow);
-   
-}
-
-main .edit_product{
-    width:500px;
-    height: 300px;
-    background-color: #c0deed;
-    position: absolute;
-    padding: 6px;
-    box-shadow: var(--box-shadow);
-}
-
-main .edit_product_images{
-    display: flex;
-    flex: 1;
-    width: 100px;
-    height: 100px;
-
-}
 
 
 /* order details page */
@@ -537,6 +466,8 @@ main .orderPro table{
 .charts-container {
     margin: 0 auto;
     padding: 1.8rem;
+    max-height: 750px;
+    overflow-y: auto;
 }
 
 .top-row {
@@ -546,6 +477,12 @@ main .orderPro table{
 }
 
 .bottom-row {
+    display: flex;
+    gap: 1.8rem;
+    margin-bottom: 1.8rem;
+}
+
+.third-row{
     display: flex;
     gap: 1.8rem;
 }
@@ -563,7 +500,6 @@ main .orderPro table{
 }
 
 /* search bar */
-
 .search{
     width: max-content;
     display:flex;
@@ -591,3 +527,134 @@ main .orderPro table{
 .search-input::placeholder, .search-icon{
     color: rgba(0,0,0,0.5);
 }
+
+
+/* product */
+
+.pop-up {
+    height: 800px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display:none;
+  
+}
+
+.input-group {
+    min-height: 700px;
+    background-color: #f0f0f0;
+    padding: 20px 30px;
+    border-radius: 10px;
+    width: 570px;
+    height: auto;
+   
+}
+
+.pop-up.open {
+    display: flex;
+    background: rgba(0, 0, 0, 0.5);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 99;
+}
+
+
+.input-field2 {
+    margin: 15px 0;
+    min-height: 50px;
+}
+
+.input-field2 input, textarea{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.input-field2 select, #price, #stock{
+    width: 30%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.input-field2 label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.input-field2 textarea {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    width: 100%;
+    height: 170px;
+}
+
+
+.input-group p{
+    text-align: left;
+
+}
+.btn-field{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+
+}
+.btn-field .btns{
+    background: #0078BD;
+    color: #fff;
+    height: 40px;
+    border-radius: 20px;
+    border: 0;
+    outline: 0;
+    cursor: pointer;
+    width: 100px;
+    padding: 10px;
+    text-decoration: none;
+    
+  
+}
+
+main .products-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem; 
+}
+
+main .add-product{
+    margin-top: 0.7rem;
+    margin-bottom: 0.7rem;
+    padding: 1.4rem var(--card-padding);
+    border-radius: var(--border-radius-3);
+    box-shadow: none;
+    transition: all 300ms ease;
+    background-color: transparent;
+    border: 2px dashed var(--color-primary);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 30px;
+}
+
+main .add-product:hover{
+    cursor: pointer;
+    box-shadow: var(--box-shadow);
+   
+}
+
+main .add-product h3{
+    font-weight: 500;
+}
+
+
+

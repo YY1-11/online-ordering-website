@@ -1,147 +1,283 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('log_errors', 1);
-ini_set('error_log', dirname(__FILE__) . '/error_log.txt');
-error_reporting(E_ALL);
 
-// require_once '../includes/config.php';
-require_once 'controller.class.php';
-require_once 'product.class.php';
-require_once 'dbh.class.php';
+require_once 'admin.class.php';
+class Ajax_product extends Admin{
+    private $error;
+    protected function tableName(){
+        //methods are performed based on the products table so overides the tablename function in the admin abstract class therefore using polymorphism
+        return 'products';
+    }
 
-class Ajax_product extends Dbh{
+    //method to get all the rows to display the prducts table
+    public function getAllPros(){
+        $query = "SELECT p.* , c.name AS category_name FROM products p JOIN categories c ON c.id=p.category_id ORDER BY p.id DESC";
+        $result = $this->read($query);
+        if (!empty($result)) {
+            //if result not empty then add it to productlist
+            $productlist = $result; 
+        }else{
+            $productlist = [];
+        }
+        //get the total amount of products 
+        $total = $this->get_count();
+        //create an array
+        $proArr = ['count' => $total, 'pros' => $productlist];
+        echo json_encode($proArr);
+        exit();
+    }
 
+    //method to delete a product
+    public function deleteProduct(){
+        //get the product id
+        $productId = (!empty($_GET['id'])) ? $_GET['id'] : '';
+        //if product id isnt empty then delete
+        if(!empty($productId)){
+            $isDeleted = $this->deleteRow($productId);
+            //ouput message when deleted
+            if($isDeleted){
+                $displayMessage=['delete'=>1];
+            }else{
+                $displayMessage=['delete'=>0];
+            }
+            echo json_encode($displayMessage);
+            exit();
+        }
+        
+    }
+
+    //create a drop down for status of product
+    public function get_status(){
+        echo json_encode($this->dropdown('products', 'status'));
+
+    }
+
+    //get all information from the categories table
+    public function get_category(){
+        $query = "SELECT * FROM categories";
+        echo json_encode($this->read($query));
+    }
+
+    //method to add and update products
+    public function addProduct(){
+        //get the product id
+        $id = $_POST['proId'];
     
-    public function index(){
-        try {
-          
-            $data = file_get_contents("php://input");
-            $data = json_decode($data, true);
-             // Check if data_type exists
-             if (isset($_POST['data_type']) && $_POST['data_type'] === 'get_products') {
+       try{
+
+            //create an array for the data 
+            $postData = [
+                'name' => $_POST['name'],
+                'price' => $_POST['price'],
+                'stock' => $_POST['stock'],
+                'category_id' => $_POST['category'], 
+                'status' => $_POST['status'],
+                'image' => '',
+                'description' => $_POST['description'],
+            ];
+            
+            //check if image was uploaded
+            if(isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK && $_FILES['image']['size']>0){
+                $fileImgPath = $_FILES['image']['tmp_name'];
+                $fileName=$_FILES['image']['name'];
                 
-                $product = new Product();
-               
-                $products = $product->get_all();
-                $arr['data'] = $product->make_table($products);
-                header('Content-Type: application/json');
-                echo json_encode($arr);
-                exit;
-            }
+                //separate the image name by the dot
+                $fileNameCmps = explode('.' , $fileName);
+                $fileExtension=strtolower(end($fileNameCmps));
+                //generate a new file name 
+                $newFileName=md5(time().$fileName) .  '.' . $fileExtension;
             
-            if (isset($_POST['data_type']) && $_POST['data_type'] === 'category') {
-               
-                $product = new Product();
-                $categories = $product->get_categories();
-                $arr = array();
-                foreach($categories as $category){
-                    $arr[] = array(
-                        'id' => $category->id,
-                        'name' => $category->name
-                    );
+                //allowed image extensions
+                $allowedExtension = ["png", "jpg", "jpeg"];
+                
+                //check if the image is in the allowed file extensions
+                if(in_array($fileExtension, $allowedExtension)){
+                    //file should be added to the uploads folder
+                    $uploadFileDir = '../uploads/'; 
+                    $destFilePath = $uploadFileDir . $newFileName;
+                    //move the uploaded file to the uploads folder
+                    if(move_uploaded_file($fileImgPath,$destFilePath)){
+                        //save the new image path
+                        $postData['image'] = $destFilePath;
+                    }
                 }
-                header('Content-Type: application/json');
-                echo json_encode($arr);
+            }else if(isset($_POST['oldImage']) && !empty($_POST['oldImage'])){
+                $postData['image'] = $_POST['oldImage'];
             }
+        //validate inputs before uodating or adding
+        $this->validateInputs();
 
-            if (isset($_POST['data_type']) && $_POST['data_type'] === 'status') {
-       
-                $product = new Product();
-                $result = $product->get_status('products', 'status');
-                $row = $result[0];
-                $enumString = $row->COLUMN_TYPE; 
-    
-                // remove "enum(" and ")" and split by comma
-                $enumList = explode(",", str_replace("'", "", substr($enumString, 5, -1)));
+        //if product id is empty then add product
+        if(empty($id)){
+           
+            $result = $this->add($postData);
+
+            if($result){
+                $displayMessage=['added'=>1];
+            }else{
+                $displayMessage=['added'=>0];
+            }
+            echo json_encode($displayMessage);
             
-                $option_array = [];
-                foreach($enumList as $value)
-                $option_array[] = [
-                        'name'=>$value
-                     ];
             
-                header('Content-Type: application/json');
-                echo json_encode($option_array);
+            exit;
+
+        //if product id is not empty then update product
+        }else{
+           
+            $result = $this->update($postData, $id);
+           
+            if($result){
+                $displayMessage=['updated'=>1];
+            }else{
+                $displayMessage=['updated'=>0];
             }
-
-            if (isset($_POST['data_type']) && $_POST['data_type'] == 'add_product') {
-              
-                $product = new Product();
-                $product->create($data);
-        
-                exit;
-            }
-
-            if(isset($_POST['data_type']) && $_POST['data_type'] == 'edit_product'){
-
-                $product = new Product();
-                $product->edit($data);
-        
-                exit;
-
-            }
-
-            if(isset($_POST['data_type']) && $_POST['data_type'] == 'delete_product'){
-
-                $product = new Product();
-                $product->delete();
-        
-                exit;
-
-            }
-        
-        } catch (Exception $e) {
-            error_log("Error in ajax_product: " . $e->getMessage()); // Log the error
-            echo json_encode([
-                'success' => false,
-                'error' => 'Server error occurred',
-                'debug' => $e->getMessage()
-            ]);
+            echo json_encode($displayMessage);
             exit;
         }
+       
+       
+        } catch(Exception $e) {
+            echo json_encode(['error' => $e->getMessage()]);
+            exit;
+        }
+        
     }
+    private function validateInputs(){
+        //adding/updating product form validations
+        if(empty($_POST['name'])){
+            $this->error['name'] = "Product Name is required";
+        }
+
+        if(empty($_POST['price'])){
+            $this->error['price'] = "Product price is required";
+        }elseif(!preg_match("/^\d+(.\d{1,2})?$/", $_POST['price'])){
+            $this->error['price'] = "Invalid Price";
+        }
+
+       
+        if(!preg_match("/^\d+$/", $_POST['stock'])){
+            $this->error['stock'] = "Invalid stock";
+        }
+
+        if(empty($_POST['category'])){
+            $this->error['category'] = "Please select a category";
+        }
+        
+        if(empty($_POST['status'])){
+            $this->error['status'] = "Please select a status";
+        }
+           
+        if(empty($_POST['description'])){
+            $this->error['description'] = "Description is required";
+        }
+
+       if(!empty($this->error)){
+            echo json_encode([
+                'success' => false,
+                'errors'=> $this->error
+
+            ]);
+            exit;
+       }
+    }
+
+
+    //method for getting the product information to display in the form when user clicks edit 
+    public function editProduct(){
+        $id = (!empty($_GET['id'])) ? $_GET['id'] : '';
+        if(!empty($id)){
+            $product = $this->get_one_row($id);
+            echo json_encode($product[0]);
+            exit;
+        }
+        
+    }
+
+    
+
+    //method for searching product can't use the search method in abstract class becuase it requires join for sql query
     public function searchPro($searchText){
         try{
-        //fields that are searchable 
-        $fields = ['id', 'name', 'price', 'stock', 'description', 'status', 'date_added'];
-        $arr = [];
-        foreach($fields as $field){
-            $arr[] = "{$field} LIKE :search";
-        }
-        if(strcasecmp($searchText, "Line Seiki") == 0){
-            $arr[] = "category_id = 1";
-        } elseif(strcasecmp($searchText, "Markal") == 0){
-            $arr[] = "category_id = 2";
-        }elseif(strcasecmp($searchText, "Tempil") == 0){
-            $arr[] = "category_id = 3";
-        }
-        $whereInputs = implode(" OR ", $arr);
+            //fields that are searchable 
+            $fields = ['id', 'name', 'price', 'stock', 'status'];
+            $arr = [];
+            foreach($fields as $field){
+                $arr[] = "p.{$field} LIKE :search";
+            }
+            //if admin searches for line seiki then the category_id is 1 etc because in the products table it stores category_id instead of category_name
+            if(strcasecmp($searchText, "Line Seiki") == 0){
+                $arr[] = "p.category_id = 1";
+            } elseif(strcasecmp($searchText, "Markal") == 0){
+                $arr[] = "p.category_id = 2";
+            }elseif(strcasecmp($searchText, "Tempil") == 0){
+                $arr[] = "p.category_id = 3";
+            }
+            //seperate each field by an or
+            $whereInputs = implode(" OR ", $arr);
+            $query = "SELECT p.* , c.name AS category_name FROM products p JOIN categories c ON c.id=p.category_id WHERE {$whereInputs} ORDER BY id DESC";
+            $result = $this->read($query, [':search' =>"%{$searchText}%"]);
 
-        $query = "SELECT * FROM products WHERE {$whereInputs} ORDER BY id DESC";
-        $result = $this->read($query, [':search' =>"{$searchText}%"]);
-        $product = new Product();
-        $table_html = $product->make_table($result);
-        ob_clean();
-        header('Content-Type: application/json');
-        echo json_encode(['data' => $table_html]);
-    }catch(Exception $e){
-       header('Content-Type: application/json');
-        echo json_encode(['error' => $e->getMessage()]);
+            echo json_encode($result);
+        }catch(Exception $e){
+
+            echo json_encode(['error' => $e->getMessage()]);
+        }
+        exit();
     }
-    exit();
+
+  
+
+
 }
-}
-        
-$ajax = new Ajax_product();
-$ajax->index();
+
+
+//instantiate class and use it according to the ajax call
+$ajaxPro = new Ajax_product;
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['action'])) {
-    $action = $_GET['action']; 
+    $action = $_GET['action'];
 
-    if($action === 'searchPro'){
-        $querySearch=(!empty($_GET['searchQuery']))? trim($_GET['searchQuery']):'';
-        $ajax->searchPro($querySearch);
-     
+    if ($action === 'getAllpros') {
+        $ajaxPro->getAllPros();
+        exit;
     }
+
+    if($action === 'get_category'){
+        $ajaxPro->get_category();
+        exit;
+    }
+
+    if($action === 'get_status'){
+        $ajaxPro->get_status();
+        exit;
+    }
+
+    if($action === 'deleteProduct'){
+        $ajaxPro->deleteProduct();
+        exit;
+    }
+    if($action === 'editProduct'){
+        $ajaxPro->editProduct();
+        exit;
+    }
+    if($action === 'searchproduct'){
+        $querySearch=(!empty($_GET['searchQuery']))? trim($_GET['searchQuery']):'';
+        $ajaxPro->searchPro($querySearch);
+        exit;
+    }
+    
+
+}
+
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    $action = $_POST['action'];
+
+    if ($action === 'addProduct') {
+        $ajaxPro->addProduct();
+        exit;
+    }
+
+  
 
 }

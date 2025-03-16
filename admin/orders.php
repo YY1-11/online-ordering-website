@@ -1,5 +1,7 @@
 <?php
 require_once 'sidemenu.php';
+
+
 ?>
 
 <main>
@@ -7,6 +9,10 @@ require_once 'sidemenu.php';
 
 <div class="products-header">
     <h2>Orders</h2>
+    <?php if(isset($_GET['message'])):
+    $message = $_GET['message']; ?>
+    <p class="error" style="color:green;">Order deleted successfully</p>
+    <?php endif; ?>
 </div>  
 <form action="">
     <div class="search">
@@ -113,7 +119,13 @@ require_once 'sidemenu.php';
             getOrders();
         }
     })
-
+    
+    $(document).ready(function(){
+     //fade out error message except the invalid password error
+      setTimeout(function(){
+          $(".error").fadeOut("slow");
+      }, 1000);
+  });
 
         
     getOrders();

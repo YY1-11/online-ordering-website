@@ -10,7 +10,7 @@ if (isset($_POST['submit'])){
     $email = $_POST["email"];
 
 
-    //instatiate signupcontr class
+    //instatiate classes
     include "../classes/dbh.class.php";
     include "../classes/login.class.php";
     include "../classes/login-contr.class.php";
@@ -23,8 +23,8 @@ if (isset($_POST['submit'])){
 
     $login->loginUser();
 
-    //going back to front page 
+    //going back to home page 
 
-    header("Location: ../productPage.php?category=1?login=successful");
+    header("Location: ../home.php?login=successful");
     exit();
 }

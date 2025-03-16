@@ -19,14 +19,14 @@ $insights = new Dashboard();
                     <i class="fa-solid fa-chart-simple"></i>
                     <div class="middle">
                         <div class="left">
-                            <h3>Total Sales</h3>
+                            <h3>Total Orders</h3>
                             <h1><?=$insights->getTotalSales()?></h1>
                         </div>
                     </div>
                     <small class="text-muted">Last 48 hours</small>
                 </div>
 
-<!-- expenses -->
+<!-- new users -->
                 <div class="expenses">
                     <i class="fa-solid fa-chart-simple"></i>
                     <div class="middle">
@@ -38,7 +38,7 @@ $insights = new Dashboard();
                     <small class="text-muted">Last 48 hours</small>
                 </div>
 
-<!-- income -->
+<!-- total rev -->
                 <div class="income">
                     <i class="fa-solid fa-chart-simple"></i>
                     <div class="middle">
@@ -51,12 +51,7 @@ $insights = new Dashboard();
                 </div>
 
             </div>
-            <!-- <div class="add-product">
-                    <div>
-                        <i class="fa-solid fa-plus"></i>
-                        <h3>Add product</h3>
-                    </div>
-            </div> -->
+         
 
 <!-- recent orders -->
 
@@ -95,7 +90,7 @@ $insights = new Dashboard();
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script type="text/javascript">
 
- //function to get orders from database 
+ //function to get orders from database and create a table using those orders
  function getOrderRow(order){
         var orderRow="";
         if(order){
@@ -112,7 +107,8 @@ $insights = new Dashboard();
         }
         return orderRow;
     }
-
+    
+    //send information through ajax, when information is sent back, create the recent orders table
     function getRecentOrders(){
             $.ajax({
                 url:"/github/website/classes/ajax_orders.class.php",
@@ -141,6 +137,7 @@ $insights = new Dashboard();
             })
         }  
     
+    //call the get recent orders function to create a table of recent orders
     $(document).ready(function(){
         getRecentOrders();
     });

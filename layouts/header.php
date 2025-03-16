@@ -1,8 +1,7 @@
 <?php
 session_start();
 
-// require_once __DIR__ . '/../includes/autoloader.inc.php';
-
+// require __DIR__ . '/../includes/autoloader.inc.php';
 
 ?>
 
@@ -12,20 +11,23 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tinco HK</title>
+    <!-- library for icons  -->
     <script src="https://kit.fontawesome.com/1616c2d7a9.js" crossorigin="anonymous"></script>
-
+    <!-- library for animations on website mostly for home page -->
+    <script src="https://unpkg.com/scrollreveal" defer></script>
+    <script src="script.js" defer></script>
+    <!-- link to the style sheet -->
     <link rel="stylesheet" href="styles.css"/>
    
 </head>
 <body>
 <section id="header">
-        <a href="#"><img src="admin/img/logo.png" width="300" class="logo" alt=""></a>
+        <a href="home.php"><img src="admin/img/logo.png" width="300" class="logo" alt=""></a>
 
         <div>  
         <div>
             <ul id="navbar">
-                <li><a href="index.php">Home</a></li>
-                <li><a href="about.php">About us</a></li>
+                <li><a href="home.php">Home</a></li>
                 <li><a href="productPage.php?category=1">Line Seiki</a></li>
                 <li><a href="productPage.php?category=2">Markal</a></li>
                 <li><a href="productPage.php?category=3">Tempil</a></li>

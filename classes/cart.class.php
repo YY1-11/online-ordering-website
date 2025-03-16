@@ -17,25 +17,29 @@ class Cart {
         $this->storage = $storage;
         $this->product = $product;
     }
-
+    
+    //add product to cart
     public function add(Product $product, $quantity){
-
+        //get product id 
         if($this->has($product)){
             $quantity = $this->get($product)['quantity'] + $quantity;
         }
-
+        //update the cart 
         $this->update($product, $quantity);
     }
 
+    //method to update the quantity of the product in the cart
     public function update(Product $product, $quantity){
-
+        //get the product id of the product
        $foundProduct = $this->product->find($product->getId());
 
        //if user adds more than the stock availble
         if(!$foundProduct->hasStock($quantity)){
-            throw new Exception('you have added the maximum amount') ;
+            header("location: singleProduct.php?id=" . $product->getId() . "&error=stock");
+            exit;
         }
 
+        //quantity is 0 then remove
         if($quantity == 0){
             $this->remove($product);
             return;
@@ -51,20 +55,20 @@ class Cart {
 
     }
 
+    //method remove product from cart session
     public function remove(Product $product){
+        //remove from cart session storage
         $this->storage->unset($product->getId());
     }
 
+    //if theres the product return the product id
     public function has(Product $product){
         return $this->storage->exists($product->getId());
     }
 
     public function get(Product $product){
+        //get the product id if product isnt in cart yet
         return $this->storage->get($product->getId());
-    }
-
-    public function clear(){
-        $this->storage->clear();
     }
 
     public function all(){
@@ -77,7 +81,7 @@ class Cart {
         }
 
         foreach($ids as $id){
-            $product = $this->product->find($id); //find the products using the id
+            $product = $this->product->find($id); //find the products using the id, find function in product.class.php
             if($product){
                 // retrieve the stored quantity name and price for the product
                 $stored = $this->get($product);

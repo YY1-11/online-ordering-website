@@ -51,9 +51,9 @@ if(isset($_GET['signup'])){
 
             </div>
 
-            <div class="btn-field">
-                <button type="submit" name="submit" id="loginBtn" class="btns">Log in</button>
+            <div class="btn-field"> 
                 <a href="signup.php" id="signupBtn" class="btns">Sign Up</a>
+                <button type="submit" name="submit" id="loginBtn" class="btns">Log in</button>
             </div>
 
         </form>

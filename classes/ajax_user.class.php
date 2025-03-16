@@ -1,6 +1,5 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
+
 
 require_once 'admin.class.php';
 
@@ -9,8 +8,11 @@ require_once 'admin.class.php';
 class Ajax_user extends Admin {
 
     protected function tableName() {
-        return 'users';
+        //methods are performed based on the users table so overides the tablename function in the admin abstract class therefore using polymorphism
+        return 'users'; 
     }
+
+    //method to get all the rows for the user table
     public function getAllUsers(){
         
             $users = $this->get_rows();
@@ -25,6 +27,7 @@ class Ajax_user extends Admin {
             exit();
     }
 
+    //method to delete user
     public function deleteUser(){
         $userId = (!empty($_GET['id'])) ? $_GET['id'] : '';
         if(!empty($userId)){
@@ -39,29 +42,29 @@ class Ajax_user extends Admin {
         }
         
     }
-    //search function
+
+
     public function searchUser($searchText){
         //fields that are searchable 
         $fields = ['firstName', 'lastName', 'email', 'id', 'is_admin'];
-        $arr = [];
-        foreach($fields as $field){
-            $arr[] = "{$field} LIKE :search";
-        }
-        if(strcasecmp($searchText, "yes") == 0){
-            $arr[] = "is_admin = 1";
-        } elseif(strcasecmp($searchText, "no") == 0){
-            $arr[] = "is_admin = 0";
-        }
-        $whereInputs = implode(" OR ", $arr);
+        $conditions = [];
 
-        $query = "SELECT * FROM users WHERE {$whereInputs} ORDER BY id DESC";
-        $result = $this->read($query, [':search' =>"{$searchText}%"]);
+        //if user searches for yes it means is_admin field is 1, if user searches for no it means is_admin field is 0
+        if(strcasecmp($searchText, "yes") == 0){
+            $conditions[] = "is_admin = 1";
+        } elseif(strcasecmp($searchText, "no") == 0){
+            $conditions[] = "is_admin = 0";
+        }
+        
+        $result = $this->search($searchText, $fields, $conditions);
         echo json_encode($result);
         exit();
     }
+
     
 }
 
+//instantiate class and use it according to the ajax call
 $ajaxUser = new Ajax_user;
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['action'])) {

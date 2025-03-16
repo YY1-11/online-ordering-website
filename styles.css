@@ -29,8 +29,9 @@ h1{
     left: 0;
     background-color: white;
 
-
 }
+
+
 
 #navbar{
     display:flex;
@@ -52,10 +53,235 @@ h1{
     transition: 0.3s ease;
 }
 
-#navbar li a:hover, 
-#navbar li a.active{
+#navbar li a:hover{
     color:#BCB5A5;
 }
+
+/* footer */
+
+.section-p2 {
+    padding: 50px 80px;
+}
+footer{
+    margin-top: 90px;
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-color: #a3c0d0;
+    
+}
+footer .col{
+    display:flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+footer .logo{
+    margin-bottom: 30px;
+    width: 500px;
+   
+}
+
+footer h4{
+    font-size: 14px;
+    padding-bottom: 20px;
+}
+footer p{
+    font-size: 13px;
+    padding-bottom: 0 0 8px 0;
+}
+
+footer a{
+    font-size: 13px;
+    text-decoration: none;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+footer .row img{
+    width: 180px;
+    
+}
+footer .copyright{
+    width: 100%;
+    text-align: center;
+}
+
+
+/* home page  */
+#page-header h2{
+    color: white;
+}
+
+.section-container{
+    max-width: 1200px;
+    margin: auto;
+    padding: 3.5rem 1rem;
+}
+
+.section-subheader{
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.section-header{
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 2.5rem;
+}
+
+.about-header{
+    margin-bottom: 4rem;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.about-grid{
+    display: grid;
+    grid-auto-rows: max-content;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.about-card{
+    padding: 4rem 2rem;
+    background-size: cover;
+    background-position:center center ;
+    background-repeat: no-repeat;
+
+}
+
+.about-card h4{
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 2rem;
+}
+
+.about-card:nth-child(1){
+    background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('admin/img/line/about.png');
+}
+.about-card:nth-child(2){
+    background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('admin/img/tempil/about.png');
+}
+.about-card:nth-child(3){
+    background-image: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('admin/img/markal/about.png');
+}
+
+.info-container{
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.info-image{
+    overflow: hidden;
+}
+
+.info-image img{
+    width: 520px;
+    height: 320px;
+    margin-inline: auto;
+    
+}
+
+.info-content .section-header{
+    margin-bottom:1rem;
+}
+
+.info-grid{
+    margin-top: 1rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.info-card{
+    padding: 1rem;
+    display: grid;
+    gap: 10px;
+    border: 5px;
+    background-color: #c0d0d5;
+    border-radius: 1rem;
+}
+
+.info-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+}
+
+.info-header{
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.info-header span{
+    font-size: 1.5rem;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.info-card.active .info-header span{
+    transform: rotate(180deg);
+}
+
+.info-description{
+    display: none;
+}
+
+.info-card.active .info-description{
+    display: block;
+}
+
+.featured-container :is(.section-container, .section-header){
+    text-align: center;
+}
+
+.featured-grid{
+    margin-top: 4rem;
+    display: grid;
+    gap: 1rem;
+    display: flex;
+}
+
+.featured-card img{
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    width: 280px;
+    height: 280px;
+    border: 2px solid #DEE2E4;
+    
+}
+
+.featured-card img:hover{
+    box-shadow: 20px 20px 30px rgba(0, 0, 0, 0.04);
+}
+
+.featured-card div{
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap:1rem;
+    flex-wrap: wrap;
+    
+}
+
+
+
+.featured-card p, a{
+    text-decoration: none;
+    color: black;
+    text-align: center;
+}
+
+
+
+
+
 
 
 /*login page*/
@@ -116,6 +342,7 @@ form p a{
     width: 100%;
     display: flex;
     justify-content: space-between;
+    
 
 }
 
@@ -148,7 +375,7 @@ form p a{
 
 
 
-/* Line Seiki */
+/* product page */
 
 
 #page-header{
@@ -159,7 +386,7 @@ form p a{
     display: flex;
     align-items: center;
     justify-content: center;
-   
+    flex-direction:column;
     
 }
 
@@ -226,30 +453,6 @@ form p a{
     object-fit: cover;
 }
 
-/* footer */
-
-#footer {
-    background-color: black;
-}
-
-
-/* tempil */
-#page-header2{
-    background-image: url("img/tempil/tempil.png");
-    height: 60vh;
-    width: 100%; 
-    background-size: cover;
-    background-position: center 550px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-}
-#page-header2 h1{
-    color: white;
-    font-size: 70px;
-    text-align: center;
-}
 
 
 /*single product*/
@@ -313,25 +516,13 @@ form p a{
 #prodetails .single-details button.normal:hover{
     background-color:#0093d0;
 }
-   
-/*markal*/
-#page-header3{
-    background-image: url("img/markal/markal.png");
-    height: 60vh;
-    width: 100%; 
-    background-size: cover;
-    background-position: center 550px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-}
+
 
 
 /* contact */
 
 #page-header4{
-    background-image: url("img/contact.png");
+    background-image: url("admin/img/contact.png");
     height: 60vh;
     width: 100%; 
     background-size: cover;
@@ -407,11 +598,18 @@ form p a{
 
 /* cart*/
 
+.cart {
+    padding: 50px 100px;
+}
+.cart h2{
+    font-size: 28px;
+    margin-bottom: 10px;
+}
 .cart table {
     width: 100%;
     border-collapse:collapse;
     margin-top: 30px;
-    padding: 10px;
+    padding: 40px;
    
 
 }
@@ -438,11 +636,7 @@ form p a{
     flex: 1;
 }
 
-/* .cart .product-info div{
-   width:270px;
-   height:160px;
 
-} */
 
 .cart th{
     text-align:left;
@@ -456,12 +650,6 @@ form p a{
     padding:10px 20px;
 
 }
-/* 
-.cart td img{
-    width:120px;
-    height: auto;
-    margin-right: 10px;
-} */
 
 .cart td input{
     width: 40px;
@@ -475,6 +663,12 @@ form p a{
 
 }
 
+.cart #remove{
+    width: 200px;
+    height: 50px;
+    margin-left: 96px;
+}
+
 .cart .remove-btn{
     color:#0078BD;
     text-decoration: none;
@@ -486,8 +680,6 @@ form p a{
 
 .cart input:hover{
     cursor: pointer;
-
-
 }
 
 .cart .edit-btn{
@@ -655,9 +847,15 @@ th:last-child{
     height: 100px;
     display: flex;
     justify-content: space-between;
+    position: relative;
     
 }
 
+.account-info .account-box #error-message{
+    position:absolute;
+    left:90px;
+    bottom:30px;
+}
 .account-box input{
     flex: 1;
     border: 1px solid #ccc;

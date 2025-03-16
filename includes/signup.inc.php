@@ -20,7 +20,7 @@ if (isset($_POST['submit'])){
     
     //running error handlers
 
-    $signup->createUser();
+    $signup->doValidation();
 
     //redirect to login page
 

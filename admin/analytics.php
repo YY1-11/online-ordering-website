@@ -7,7 +7,8 @@ $weeklySales = $analytics->weeklySales();
 $topSellPro = $analytics->topSellPro();
 $category = $analytics->category();
 $monthRev = $analytics->monthrev();
-
+$preSales = $analytics->predictSales();
+$preStock = $analytics->predictStock();
 ?>
 
 
@@ -44,23 +45,24 @@ $monthRev = $analytics->monthrev();
             </div>
         </div>
 
+   
         <div class="chart-box">
-            <h2>Predicted Annual Growth</h2>
-            <div class="input">
-                <label>Initial Revenue:</label>
-                <input type="number" id="initial" name="initial">
-            </div>
-            <div class="input">
-                <label>Monthly Growth Rate(%):</label>
-                <input type="number" id="rate" name="rate">
-            </div>
-            <br>
-            <button id="calculate">Calculate</button>
-            <div>
-                <canvas id="predGrowth"></canvas>
-            </div>
+                <h2>Predicted sales next 7 days</h2>
+                <div>
+                    <canvas id="preSales"></canvas>
+                </div>
         </div>
     </div>
+    <div class="third-row">
+       
+        <div class="chart-box">
+                <h2>Predicted products that may need restocking for the next 30 days</h2>
+                <div>
+                    <canvas id="preStocks"></canvas>
+                </div>
+        </div>
+    </div>
+</div>
 </main>
 </div>
 </body>
@@ -69,42 +71,6 @@ $monthRev = $analytics->monthrev();
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-//predict yearly revenue growth
-let chart;
-const calc = document.getElementById("calculate");
-calc.addEventListener("click", function(){
-    //formula A = p(1+r)^n 
-    //p is the starting revenue
-    const p = Number(document.getElementById("initial").value);
-    // r is the growth rate
-    const r = Number(document.getElementById("rate").value)/100;
-    //n is the number of months
-    const n = 12;
-
-    const preGrowth =calcGrowth(p,r,n);
-    const growthLabels = preGrowth.map(item => 'Month ' + item.month);
-    const growthValues = preGrowth.map(item => item.rev);   
-
-    if(chart){
-        chart.destroy();
-    }
-    chart = createChart('predGrowth', growthLabels, 'revenue', growthValues, 'line');
-
-})
-
-//function to calculate annual growth rates using recursion
-function calcGrowth(p, r, n){
-    function helper(currRev, currMonth, results){
-        results.push({month: currMonth, rev: currRev});
-        //base case, stop when month=12
-        if(currMonth === n){
-            return results;
-        }
-
-        return helper(currRev * (1+r), currMonth+1, results)
-    }
-    return helper(p, 1, []);
-}
 
 
 
@@ -131,10 +97,36 @@ const monthRev = <?=$monthRev?>;
 const revLabels = monthRev.map(item => item.order_date);
 const revValues = monthRev.map(item => parseFloat(item.month_revenue));
 
+//process data for predicting sales
+const preSales = <?=$preSales?>;
+const currentDate = new Date();
+let preLabels = [];
+for(let i=1; i<=7; i++){
+    let nextDate = new Date();
+    //next date is current date +1
+    nextDate.setDate(currentDate.getDate()+i);
+    //push dates into array for chart labels
+    preLabels.push(nextDate.toISOString().split('T')[0]);
+
+};
+//if predicted sales is 7 then create chart
+if(preSales.length === 7){
+    const preValues = preSales.map(item => parseFloat(item));
+    createChart('preSales', preLabels, 'Predicted Sales', preValues,'line');
+};
+
+//process data for predicting stocks
+const preStock = <?=$preStock?>;
+const stockLabels = preStock.map(item=> item.name);
+const stockValuesCurrent = preStock.map(item=>parseInt(item.stock));
+const predicted = preStock.map(item=>parseFloat(item.predicted_demand));
+
+
+
 //reusable function to create the charts
-function createChart(canvasId, labels, key, values, type){
+function createChart(canvasId, labels, key, values,  type, double=false){
   //setup block
-  const data = {
+  let data = {
     labels: labels,
         datasets: [{
             label: key,
@@ -149,7 +141,6 @@ function createChart(canvasId, labels, key, values, type){
             ],
             borderColor: [
                 'rgba(54, 162, 235, 1)',
-               
                 'rgba(75, 192, 192, 1)',
                 'rgba(255, 99, 132, 1)',
                 'rgba(255, 206, 86, 1)',
@@ -159,6 +150,36 @@ function createChart(canvasId, labels, key, values, type){
             borderWidth: 1
         }]
   };
+
+  //this one for double bar chart
+  if(double===true){
+    data = {
+        labels: labels,
+        datasets: [{
+            label: 'Current Stock',
+            data: values,
+            backgroundColor: 
+                'rgba(54, 162, 235, 0.6)',
+                
+            borderColor: 
+                'rgba(54, 162, 235, 1)',
+                
+            borderWidth: 1
+        },
+        {
+            label: key,
+            data: predicted,
+            backgroundColor:
+                'rgba(75, 192, 192, 0.6)',
+                
+            borderColor: 
+                'rgba(75, 192, 192, 1)',
+               
+            borderWidth: 1
+        }
+        ]
+    };
+  }
 
   //config block
   const config = {
@@ -182,10 +203,11 @@ function createChart(canvasId, labels, key, values, type){
 }
 
 //pass values in to create the chart
-createChart('myChart', saleslabels, 'Weekly Sales', sales, 'bar');
+createChart('myChart', saleslabels, 'Number of Purchases', sales, 'bar');
 createChart('topSellPro', topLabels, 'amount sold', topValues, 'pie');
 createChart('category', catLabels, 'products sold', catValues, 'doughnut');
 createChart('monthRev', revLabels, 'revenue', revValues, 'line');
+createChart('preStocks', stockLabels, 'Predicted demand', stockValuesCurrent, 'bar', true);
 
 </script>
  

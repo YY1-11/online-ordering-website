@@ -9,11 +9,12 @@ require_once 'classes/sessionStorage.class.php';
 require_once 'classes/cartContr.class.php';
 require_once 'classes/order.class.php';
 
+//cant get into checkout page without logging in or signing up
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
 }
-
+//cant get into checkout page without having cart items
 if (empty($_SESSION['cart'])) {
     header("Location: cart.php");
     exit();
@@ -25,7 +26,8 @@ $cartItems = $cartContr->getAll();
 
 if(isset($_POST['place_order'])){
     $order = new Order($cartContr);
-   
+    
+
     if(!$order->cartItems()){
          //if the order isnt inserted then get the errors
         $error = $order->getErrors();
@@ -58,7 +60,7 @@ if(isset($_POST['place_order'])){
                 <p style="color:red; font-size:13px;" class="error"><?php if(isset($error['phone'])){echo $error['phone'];}?></p>
                 
                 <div class="input-field2">
-                <label>Company Name</label>
+                <label>Company Name (if applicable)</label>
                     <input type="text" name="company" id = "company">
 
                 </div>

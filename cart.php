@@ -16,8 +16,8 @@ $total = $cartContr->getTotal();
 
     <section class = "cart container my-5 py-5">
         <div class = "container mt-5">
-            <h2 class="font-weight-bold">Your cart</h2>
-            <hr>
+            <h2 class="font-weight-bold" >Your cart</h2>
+           
         </div>
 
         <table class="mt-5 pt-5">
@@ -38,7 +38,7 @@ $total = $cartContr->getTotal();
                             <br>
                             <small><span>$</span><?=$item->getPrice()?></small>
                             <br>
-                            <form method="POST" action="cart.php">
+                            <form method="POST" action="cart.php" id="remove">
                                 <input type="hidden" name="product_id" value="<?=$item->getId()?>"/>
                                 <input type="submit" name="remove_product" class="remove-btn" value="Remove"/>
                             </form>
@@ -49,7 +49,7 @@ $total = $cartContr->getTotal();
                     
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="<?=$item->getId()?>"/>
-                        <input type="number" name="product_quantity" value="<?=$item->getQuantity()?>"/>
+                        <input type="number" name="product_quantity" value="<?=$item->getQuantity()?>" min="0"/>
                         <input type="submit" class = "edit-btn" value="Edit" name="edit_quantity"/>
                     </form>
 

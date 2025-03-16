@@ -19,7 +19,7 @@ class Dbh{
     }
 
 
-    public function write($query, $data = array(),$returnId = false){
+    protected function write($query, $data = array(),$returnId = false){
         $pdo = $this->connect();
         $stmt = $pdo->prepare($query);
         $result = $stmt->execute($data);
@@ -35,7 +35,7 @@ class Dbh{
 
     }
 
-    public function read($query, $data = array()){
+    protected function read($query, $data = array()){
         try {
             $pdo = $this->connect();
             $stmt = $pdo->prepare($query);

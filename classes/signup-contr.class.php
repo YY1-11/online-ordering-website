@@ -1,6 +1,6 @@
 <?php
-
-class SignupContr extends Signup{
+require_once '../interface/validationInterface.php';
+class SignupContr extends Signup implements ValidationInterface{
 
     private $firstName;
     private $lastName;
@@ -15,7 +15,7 @@ class SignupContr extends Signup{
     }
 
     //method to create the user
-    public function createUser(){
+    public function doValidation(){
         //validation checks
         if($this->is_input_empty() == false){
             header("location: ../signup.php?error=emptyinput");
@@ -49,7 +49,8 @@ class SignupContr extends Signup{
         
     }
 
-    private function is_input_empty(){
+    public function is_input_empty(){
+        //if any of these are empty then return false
         if(empty($this->firstName) || empty($this->lastName) || empty($this->email) || empty($this->pwd)){
             $result = false; 
         }
@@ -60,7 +61,8 @@ class SignupContr extends Signup{
     
     }
 
-    private function is_email_invalid(){
+    public function is_email_invalid(){
+        //if email is invalid then return true
         if(!filter_var($this->email, FILTER_VALIDATE_EMAIL)){
             $result = false;
         }
@@ -71,7 +73,8 @@ class SignupContr extends Signup{
     
     }
 
-    private function is_email_registered(){     
+    private function is_email_registered(){   
+        //call checkuser function in signup.class  
         if(!$this->checkUser($this->email)){
             $result = true;
         }
@@ -81,9 +84,10 @@ class SignupContr extends Signup{
         return $result;
     }
 
-    //name can only include characters
-    private function validFName(){
-        if(!preg_match("/^[a-zA-z]+$/", $this->firstName)){
+    //method for validating first name
+    public function validFName(){
+        //rejex only allows characters and space
+        if(!preg_match("/^[a-zA-Z][a-zA-Z ]*$/", $this->firstName)){
             $result = false;
         }else{
             $result = true;
@@ -91,8 +95,10 @@ class SignupContr extends Signup{
         return $result;
     }
 
+    //method for validating last name
     private function validLName(){
-        if(!preg_match("/^[a-zA-z]+$/", $this->lastName)){
+        //rejex only allows characters and space
+        if(!preg_match("/^[a-zA-Z][a-zA-Z ]*$/", $this->lastName)){
             $result = false;
         }else{
             $result = true;
@@ -101,8 +107,8 @@ class SignupContr extends Signup{
     }
 
     private function strongPass(){
-        //create strong password
-        if(strlen($this->pwd)<=8 ||!preg_match("#[0-9]+#", $this->pwd) ||!preg_match("#[0-9]+#", $this->pwd) || !preg_match("#[a-z]+#", $this->pwd) || !preg_match("#[A-Z]+#", $this->pwd)){
+        //create strong password, password has to be at least 8 characters have at least one number, at least one lower case letter and one upper case letter
+        if(strlen($this->pwd)<8 ||!preg_match("#[0-9]+#", $this->pwd) || !preg_match("#[a-z]+#", $this->pwd) || !preg_match("#[A-Z]+#", $this->pwd)){
             $result = false;
         }else{
             $result = true;

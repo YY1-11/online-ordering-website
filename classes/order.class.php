@@ -8,7 +8,7 @@ class Order extends Dbh{
     protected $cartContr;
     private $error;
     
-    //uses CartContr by composition
+    //uses CartContr by composition, can't checkout without cart items
     public function __construct(CartContr $cartContr){
         $this->cartContr = $cartContr;
         $this->error = [];
@@ -51,7 +51,7 @@ class Order extends Dbh{
 
     //method for inserting ordered products into cart items table 
     public function cartItems(){
-        //validate inputs at the checkout
+        //use the validateCheckout method to validate inputs at the checkout
         $validate = $this->validateCheckout();
         if(!$validate){
             //return false if there are errors
@@ -69,6 +69,7 @@ class Order extends Dbh{
             exit();
         }
 
+        //place each cart item into the cart_items table in the database
         foreach($cartItems as $item){
             $arr = [
                 'order_id' => $orderId,
@@ -85,7 +86,7 @@ class Order extends Dbh{
 
                 $result = $this->write($query, $arr);
 
-                //if products are added into cart items table then call the handlestock method 
+                //if products are added into cart items table then call the handlestock method which decreases the stock count by the quantity that was ordered
                 if($result){
                     $this->handleStock($item->getQuantity(), $item->getId());
                 }else{
@@ -101,8 +102,10 @@ class Order extends Dbh{
         //store the order id in session for creating invoice
         $_SESSION['order_id'] = $orderId;
 
-        // clear the shopping cart
+        //clear the shopping cart
         unset($_SESSION['cart']);
+
+        return true;
         
     }
 
@@ -110,27 +113,32 @@ class Order extends Dbh{
         //checkout form validations
         if(empty($_POST['phone'])){
             $this->error['phone'] = "Phone number is required";
+            //rejex allows optional + or () for international phone numbers and - or . or a space as seperators and last part can be 4-6 characters long
         }elseif(!preg_match("/^[\+]?[(]?[0-9]{3}[)]?[-\s\.]?[0-9]{3}[-\s\.]?[0-9]{4,6}$/", $_POST['phone'])){
             $this->error['phone'] = "Invalid phone number";
         }
 
         if(empty($_POST['country'])){
             $this->error['country'] = "Country is required";
-        }elseif(!preg_match("/^[a-zA-z ]+$/", $_POST['country'])){
+            //rejex only allows characters and space
+        }elseif(!preg_match("/^[a-zA-Z][a-zA-Z ]*$/", $_POST['country'])){
             $this->error['country'] = "Invalid country";
         }
 
         if(empty($_POST['city'])){
             $this->error['city'] = "City is required";
-        }elseif(!preg_match("/^[a-zA-z ]+$/", $_POST['city'])){
+            //rejex only allows characters and space
+        }elseif(!preg_match("/^[a-zA-Z][a-zA-Z ]*$/", $_POST['city'])){
             $this->error['city'] = "Invalid city";
         }
 
         if(empty($_POST['address1'])){
             $this->error['address1'] = "Address is required";
+            //rejex allows characters, numbers, ', -, ., space, and comma
         }elseif(!preg_match("/^[A-Za-z0-9'\.\-\s\,]+$/", $_POST['address1'])){
             $this->error['address1'] = "Invalid address";
         }
+
         if(!empty($_POST['address2'])){
             if(!preg_match("/^[A-Za-z0-9'\.\-\s\, ]+$/", $_POST['address2'])) {
                 $this->error['address2'] = "Invalid address";
@@ -183,7 +191,6 @@ class Order extends Dbh{
 
     }
 
-    
 
    
 }

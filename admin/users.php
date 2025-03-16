@@ -45,7 +45,7 @@ require_once 'sidemenu.php';
 <script type="text/javascript">
       
 
-    //function to get users from database 
+    //function to get users from database and create a table
     function getUserRow(user){
         var userRow="";
         if(user){
@@ -55,7 +55,7 @@ require_once 'sidemenu.php';
                  <td>${user.firstName} ${user.lastName}</td>
                  <td>${user.email}</td>
                  <td>${user.is_admin == 1 ? 'Yes' : 'No'}</td>
-                 <td><a href='#' data-id=${user.id} class="deleteUser" action="deleteUser">Delete</a></td>
+                 <td><a href='#' data-id="${user.id}" class="deleteUser" action="deleteUser">Delete</a></td>
             </tr>` ;
         }
         return userRow;
@@ -63,7 +63,7 @@ require_once 'sidemenu.php';
 
 
 
-     //get users
+     //get users and call above function to create tables
      function getUsers(){
             $.ajax({
                 url:"/github/website/classes/ajax_user.class.php",
@@ -92,13 +92,13 @@ require_once 'sidemenu.php';
             })
         }
 
-    //onclick event for delete
+    //onclick event for delete using ajax
     $(document).on("click", "a.deleteUser", function(e){
         e.preventDefault();
         var uid = $(this).data("id");
         if(confirm("Are you sure you want to delete this user?")){
             $.ajax({
-                url:"/github/website/classes/ajax_user.class.php",
+                url:"/github/website/classes/ajax_user.class.php", //sends data to this file, and data is sent back from there
                 type: "GET",
                 dataType: "json",
                 data: {id:uid, action:"deleteUser"},
@@ -112,6 +112,7 @@ require_once 'sidemenu.php';
                         console.log("done");
                     }
                 },
+                //log errors
                 error: function(request, error){
                     console.log(arguments);
                     console.log("ajax error" + error);

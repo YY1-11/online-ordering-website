@@ -1,375 +1,384 @@
 <?php
-
 require_once 'sidemenu.php';
-
-
 ?>
 
-        <main>
-            <div class="recent-orders">
+    <main>
+        <div class="recent-orders">
 
-            <div class="products-header">
-                <h2>Products</h2>
-                    <div class="add-product">
-                        <h3><button onclick="show_add_new(event)" style="cursor:pointer;">Add Product</button></h3>
-                    </div>
-            </div>  
-            <form action="">
-                <div class="search">
-                    <i class="search-icon fa-solid fa-magnifying-glass"></i>
-                    <input class="search-input" type="search" name="" id="searchInput" placeholder="Search">
+        <div class="products-header">
+            <h2>Products</h2>
+            
+                <div class="add-product" id="">
+                    <button id="open-add-product" style="cursor:pointer; background:none;">Add Product</button>
+                        <div class="pop-up" id="addProductForm">
+                            <div class="input-group">
+                            <form id="addProduct" method="POST" enctype="multipart/form-data">
+                                <div class="input-field2 ">
+                                    <label>Product Name</label>
+                                    <input type="text" name="name" id="name">
+                                </div>
+                                <p id="name_error" class="error"></p>
+
+                                <div class="input-field2" style="position: relative">
+                                    <label>Price</label>
+                                    <input type="number" step="0.01" min="0.01" name="price" id="price">
+                                    <p id="price_error" class="error"></p>
+
+                                    <div class="input-field1" style="position: absolute; right: 70px; top: 2px;width: 200px; ">
+                                        <label>Image</label>
+                                        <input style="background: white;" type= "file" id="image" name="image" placeholder="Image" value="">
+                                        <input type="hidden" id="oldImage" name="oldImage">
+                                        <img id="productImage" src="" style="width: 230px; height: 190px; margin-top: 1rem;">
+                                        
+                                    </div>
+                                    <p id="image_error" class="error"></p>
+
+                                </div>
+
+                                <div class="input-field2 ">
+                                <label>Stock</label>
+
+                                    <input type="number" min="0"  name="stock" id = "stock">
+                                </div>
+                                <p id="stock_error" class="error"></p>
+
+                                <div class="input-field2 ">
+                                    <label>Category</label>
+                                    <select name="category" id="category"></select>      
+                                </div>
+                                <p id="category_error" class="error"></p>
+
+                                <div class="input-field2 ">
+                                    <label>Status</label>
+                                    <select name="status" id="status"></select>
+                                        
+                                </div>
+                                <p id="status_error" class="error"></p>
+
+                                <div class="input-field2 ">
+                                    <label>Description</label>
+                                    <textarea type="text"  name="description" id = "description"></textarea>
+                                        
+                                </div>
+                                <p id="description_error" class="error"></p>
+
+                                <div class="btn-field" style="justify-content: space-between;">
+                                    <button type="button" class="btns" id="close-add-product" name="close-add-product">Close</button>                
+                                    <button type="submit" class="btns" id="add-product" name="add-product">Save</button>   
+                                    <input type="hidden" name="action" value="addProduct">
+                                    <input type="hidden" name="proId" id="proId">
+                                </div>
+                            </form>
+                            </div>
+                        </div>
                 </div>
-            </form>
+        </div>  
+        <div class="displayMessage" style="font-size: 14px; margin-bottom: 6px;"></div>
+        <form action="">
+            <div class="search">
+                <i class="search-icon fa-solid fa-magnifying-glass"></i>
+                <input class="search-input" type="search" name="" id="searchInput" placeholder="Search">
+            </div>
+        </form>
 
-                <div class="add_new hide">
-                
-                    <input type="hidden" name="product_id" value="">
-                    <br>
-                    <label>Product Name</label>
-                    <input type="text" id="name" name="product_name" placeholder="Product Name" value="">
-                    <br>
-                    <label>Price</label>
-                    <input type="number"  step="0.01" min="1" id="price" name="price" placeholder="Price" value="">
-                    <br>
-                    <label>Stock</label>
-                    <input type= "number"id="stock" name="stock" placeholder="Stock" value="" >
-                    <br>
-                    <label>Description</label>
-                    <input type= "text" name="description" id="description" placeholder="Description" value="">
-                    <br>
 
-                    <label>Categories</label>
-                    <select class="form-select" name="category" id="category">
-                        <option></option> 
-                    </select>
-                    <br>
-
-                    <label>Status</label>
-                    <select class="form-select" name="status" id="status">
-                        <option></option>
-                    </select>
-                    <br>
-
-                    <label>Image</label>
-                    <input type= "file" id="image" name="image" placeholder="Image" value="">
-                    <br>
-
-                    <button type="button" id="add-product" onclick="collect_data(event)" name="add-product-btn" style="position:absolute; bottom:10px; right:10px; cursor:pointer;">Add product</button>
-                    <button type="button" id="add-product"  name="add-product-btn" onclick="show_add_new(event)" style="position:absolute; bottom:10px; left:10px; cursor:pointer;">Close</button>
-                </div>
-
-                <div class="edit_product hide">
-                
-                    <input type="hidden" name="edit_product_id" id="edit_product_id" value="">
-                    <br>
-                    <label>Product Name</label>
-                    <input type="text" id="edit_name" name="product_name" placeholder="Product Name" value="">
-                    <br>
-                    <label>Price</label>
-                    <input type="number"  step="0.01" min="1" id="edit_price" name="price" placeholder="Price" value="">
-                    <br>
-                    <label>Stock</label>
-                    <input type= "number"id="edit_stock" name="stock" placeholder="Stock" value="" >
-                    <br>
-                    <label>Description</label>
-                    <input type= "text" name="description" id="edit_description" placeholder="Description" value="">
-                    <br>
-
-                    <label>Categories</label>
-                    <select class="form-select" name="category" id="edit_category">
-                       
-                    </select>
-                    <br>
-
-                    <label>Status</label>
-                    <select class="form-select" name="status" id="edit_status">
-                      
-                    </select>
-                    <br>
-
-                    <label>Image</label>
-                    <input type= "file" id="edit_image" name="image" placeholder="Image" value="">
-                    <br>
-
-                    <div class="js-product-images edit_product_images">
-
-                    </div>
-
-                    <button type="button" id="delete_product" onclick="delete_row(event)"  name="add-product-btn"  style="position:absolute; cursor:pointer;">Delete Product</button>
-                    <button type="button" id="edit-product" onclick="collect_edit_data(event)" name="add-product-btn" style="position:absolute; bottom:10px; right:10px; cursor:pointer;">Save</button>
-                    <button type="button" id="edit-product"  name="add-product-btn" onclick="show_edit_product(event)" style="position:absolute; bottom:10px; left:10px; cursor:pointer;">Close</button>
-                   
-                </div>
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Product Name</th>
-                            <th>Price</th>
-                            <th>Stock</th>
-                            <th>Description</th>
-                            <th>Category</th>
-                            <th>Status</th>
-                            <th>Edit</th>
-                        </tr>
-                    </thead>
-                    <tbody id = "table_body">
-                       
-                       
-                    </tbody>
-                      
-                </table>
-            </div>        
-        </main>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id = "table_body">
+                    
+                    
+                </tbody>
+                    
+            </table>
+        </div>        
+    </main>
 
 
 </body>
 </html>
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script type="text/javascript">
+
+const openAddBtn = document.getElementById("open-add-product");
+const closeAddBtn = document.getElementById("close-add-product");
+const addProductForm = document.getElementById("addProductForm")
+
+//open the add product form 
+openAddBtn.addEventListener("click", () =>{
+    addProductForm.classList.add("open");
+})
+
+//close the add product form
+closeAddBtn.addEventListener("click", () =>{
+    addProductForm.classList.remove("open");
+})
+
+//clear form after clicking close 
+$(document).on("click","#close-add-product", function(){
+    $("#addProduct")[0].reset();
+    $("#proId").val("");
+    $("#productImage").attr("src", "");
+})
     
-
-    function show_add_new(){
-      // the pop up box   
-        var show_add_box = document.querySelector(".add_new");
-        var product_input = document.querySelector("#add-product");
-        
-        if(show_add_box.classList.contains("hide")){
-
-            show_add_box.classList.remove("hide");
-            var product_input = document.querySelector("#name");
-            product_input.focus();
-        }else{
-
-            show_add_box.classList.add("hide");
-            product_input.value = "";
-            
+//function to get products from database 
+ function getproRow(pro){
+        var proRow="";
+        if(pro){
+        //make the table 
+          proRow = `
+            <tr>
+                 <td>${pro.id}</td>
+                 <td>${pro.name}</td>
+                 <td>${pro.price}</td>
+                 <td>${pro.stock}</td>
+                 <td>${pro.category_name}</td>
+                 <td>${pro.status}</td>
+                 <td style="display:flex; justify-content:center; padding:12px; gap:9px;" >
+                 <i class="fa-solid fa-pen-to-square editProduct" data-id="${pro.id}" style="cursor: pointer;"></i>
+                 <i class="fa-solid fa-trash deleteProduct" data-id="${pro.id}" style="cursor: pointer;">
+                 </i></td>
+            </tr>` ;
         }
-
+        return proRow;
     }
 
-    function show_edit_product(e){
-
-        if(e){
-      
-            var a = (e.target.getAttribute("info"));
-            if (!a) {
-                
-                document.querySelector(".edit_product").classList.add("hide");
-                return;
-            }
-
-            
-            var info = JSON.parse(a.replaceAll("'", '"'));
-
-
-        // the pop up box   
-            var show_edit_box = document.querySelector(".edit_product");
-            var edit_product_input = document.querySelector("#edit-product");
-
-            var edit_product_id_input = document.querySelector("#edit_product_id");
-            edit_product_id_input.value = info.id;
-
-            var edit_name_input = document.querySelector("#edit_name");
-            edit_name_input.value = info.name;
-
-            var edit_price_input = document.querySelector("#edit_price");
-            edit_price_input.value = info.price;
-
-            var edit_stock_input = document.querySelector("#edit_stock");
-            edit_stock_input.value = info.stock;
-
-            var edit_description_input = document.querySelector("#edit_description");
-            edit_description_input.value = info.description;
-            
-            var edit_category_input = document.querySelector("#edit_category");
-            edit_category_input.value = info.category_name;
-
-            var edit_status_input = document.querySelector("#edit_status");
-            edit_status_input.value = info.status;
-
-            var product_images_input = document.querySelector(".js-product-images");
-            product_images_input.innerHTML = `<img src="${info.image}" />`;
-
-        
-            
-            if(show_edit_box.classList.contains("hide")){
-
-                show_edit_box.classList.remove("hide");
-                var edit_product_input = document.querySelector("#edit_name");
-                edit_product_input.focus();
-            }else{
-
-                show_edit_box.classList.add("hide");
-                edit_product_input.value = "";
-                
-            }
-        }
-
-    }
-
-    function collect_edit_data(e) {
-        var formData = new FormData()
-
-        var edit_product_id_input = document.querySelector("#edit_product_id");
-        formData.append('product_id', edit_product_id_input.value.trim());
-    
-        formData.append('product_name', document.querySelector("#edit_name").value.trim());
-        formData.append('price', document.querySelector("#edit_price").value.trim());
-        formData.append('stock', document.querySelector("#edit_stock").value.trim());
-        formData.append('description', document.querySelector("#edit_description").value.trim());
-        formData.append('category_id', document.querySelector("#edit_category").value.trim());
-        formData.append('status', document.querySelector("#edit_status").value.trim());
-        var imageFile = document.querySelector("#edit_image").files[0];
-        if (imageFile) {
-            formData.append('image', imageFile);
-        }
-        formData.append('data_type', 'edit_product');
-
-        send_data_files(formData);
-        
-    }
-
-    function delete_row(e){
-        if(!confirm("Are you sure you want to delete this product?")){
-            return;
-        }
-        var formData = new FormData()
-
-        var edit_product_id_input = document.querySelector("#edit_product_id");
-        formData.append('product_id', edit_product_id_input.value.trim());
-         console.log(edit_product_id_input.value);
-        formData.append('data_type', 'delete_product');
-        
-        send_data_files(formData)
-    }
-
-    function collect_data(e){
-
-        var formData = new FormData()
-        formData.append('product_name', document.querySelector("#name").value.trim());
-        formData.append('price', document.querySelector("#price").value.trim());
-        formData.append('stock', document.querySelector("#stock").value.trim());
-        formData.append('description', document.querySelector("#description").value.trim());
-        formData.append('category_id', document.querySelector("#category").value.trim());
-        formData.append('status', document.querySelector("#status").value.trim());
-        var imageFile = document.querySelector("#image").files[0];
-        if (imageFile) {
-            formData.append('image', imageFile);
-        }
-        formData.append('data_type', 'add_product');
-
-        send_data_files(formData);
-
-    }
-
-    function send_data_files(formData){
-    
-    var ajax = new XMLHttpRequest();
-
-    ajax.addEventListener('readystatechange', function(){
-        console.log("AJAX state:", ajax.readyState);
-        if(ajax.readyState == 4 && ajax.status == 200){
-            handle_result(ajax.responseText)
-        }
-    });
-
-    ajax.open("POST","../classes/ajax_product.class.php",true);
-    ajax.send(formData);
-}
-
-    document.addEventListener('DOMContentLoaded', function () {
-    
-    var productFormData = new FormData();
-    productFormData.append("data_type", "get_products");
-    send_data_files(productFormData);
-
-  
-    var categoryFormData = new FormData();
-    categoryFormData.append("data_type", "category");
-    send_data_files(categoryFormData);
-
-   
-    var statusFormData = new FormData();
-    statusFormData.append("data_type", "status");
-    send_data_files(statusFormData);
-});
-
- 
-    
-function handle_result(result) {
-
-    console.log(result); 
-    if (result !== "") {
-        try {
-            var obj = JSON.parse(result);
-            console.log("Parsed data:", obj);
-
-            if (obj.success === false) {
-                displayError(obj.error); 
-                return;
-            }
-            if (obj.message) {
-                alert(obj.message); 
-                location.reload(); 
-                return;
-            }
-            // Handle categories
-            if (Array.isArray(obj)) {
-                var categorySelect = document.querySelector("#category");
-                var editCategorySelect = document.querySelector("#edit_category");
-
-                if (obj[0].hasOwnProperty("id")) {
-                    obj.forEach(function (category) {
-                        categorySelect.innerHTML += `<option value="${category.id}">${category.name}</option>`;
-                        editCategorySelect.innerHTML += `<option value="${category.id}">${category.name}</option>`;
+//function to get the products and display it as a table
+function getpros(){
+        $.ajax({
+            url:"/github/website/classes/ajax_product.class.php",
+            type: "GET",
+            dataType: "json",
+            data: {action: 'getAllpros'},
+            beforeSend: function(){
+                console.log("Wait...fetching pros");
+            },
+            success: function(rows){
+                console.log(rows);
+                if(rows.pros){
+                    var proslist="";
+                    //loop through each product 
+                    $.each(rows.pros, function(index, pro){
+                        proslist += getproRow(pro);
                     });
+                    //insert the rows into the html with id table_body
+                    $("#table_body").html(proslist);
                 }
-
-                var statusSelect = document.querySelector("#status");
-                var editStatusSelect = document.querySelector("#edit_status");
-                if (obj[0].hasOwnProperty("name") && !obj[0].hasOwnProperty("id")) {
-                    obj.forEach(function (status) {
-                        statusSelect.innerHTML += `<option value="${status.name}">${status.name}</option>`;
-                        editStatusSelect.innerHTML += `<option value="${status.name}">${status.name}</option>`;
-                    });
-                }
-
-                if(obj.data_type == "edit_product" || obj.data_type == "delete_product"){
-                    show_edit_product(0,'', false);
-                    var tableBody = document.querySelector("#table_body");
-                    tableBody.innerHTML = obj.data;
-
-                }
-
-
-            } else {
-                // Handle product data
-                var tableBody = document.querySelector("#table_body");
-                tableBody.innerHTML = obj.data;
-                console.log(obj.message);
+            },
+            error: function(request, error){
+                console.log(arguments);
+                console.log("Raw Response:", request.responseText);
             }
-        } catch (e) {
-            console.error("Error parsing result:", e);
-            displayError("Invalid server response. Check console for details.");
-        }
-    } else {
-        displayError("No response from the server.");
+                
+
+        })
+    }  
+
+//call function to load products when page is clicked
+getpros();
+
+$(document).ready(function(){
+         //category dropdown
+         $.ajax({
+            url: "/github/website/classes/ajax_product.class.php",
+            type: "GET",
+            dataType: "json",
+            data: { action: 'get_category' },
+            success: function(response) {
+                var categorySelect = $("select[name='category']");
+                categorySelect.empty();
+                categorySelect.append("<option value=''>Select Category</option>");
+                $.each(response, function(index, cat) {
+                    //display the option as 1: category1, 2: category2 etc
+                    categorySelect.append("<option value='" + cat.id + "'>" + cat.id + ": " + cat.name + "</option>");
+                });
+            },
+            error: function(request, error) {
+                console.log("error categories:", request.responseText);
+            }
+        });
+
+        //status dropdown
+        $.ajax({
+            url: "/github/website/classes/ajax_product.class.php",
+            type: "GET",
+            dataType: "json",
+            data: { action: 'get_status' },
+            success: function(response){
+                var statusSelect = $("select[name='status']");
+                statusSelect.empty();
+                statusSelect.append("<option value=''>Select Status</option>");
+                $.each(response, function(index, item){
+                    statusSelect.append("<option value='" + item.name + "'>" + item.name + "</option>");
+                });
+            },
+            error: function(request, error){
+                console.log("Error fetching status dropdown:", request.responseText);
+            }
+        });
+
+        //adding and updating products through ajax
+        $(document).on("submit", "#addProduct", function(e){
+        e.preventDefault();
+
+            $.ajax({
+                url:"/github/website/classes/ajax_product.class.php",
+                type: "POST",
+                dataType: "json",
+                data:  new FormData(this), 
+                processData: false,
+                contentType: false,
+                beforeSend: function(){
+                    console.log("wait...adding products")
+                },
+                //log response
+                success: function(response){
+                    console.log(response);
+                    if(response.success === false && response.errors){
+                        //loop through each error and show all based on the id in the html of the form
+                        $.each(response.errors, function(field, errorMessage){
+                            //#price_error for example
+                            $("#" + field + "_error").html(errorMessage).css("color", "red").fadeIn().delay(3000).fadeOut();
+                        });
+                    }else{
+                        //after admin adds product close the form and remove its contents
+                        $("#addProductForm").removeClass("open");
+                        $("#addProduct")[0].reset();
+                        //recreate the table 
+                        getpros();
+                        //output success or failure message
+                        if(response.added ==1){
+                            $(".displayMessage").html("Product added successfully").css("color", "green").fadeIn().delay(3000).fadeOut();
+                        }else if(response.added ==0){
+                            $(".displayMessage").html("Error adding product").css("color", "red").fadeIn().delay(3000).fadeOut();
+                        }else if(response.updated == 1){
+                            $(".displayMessage").html("Product updated successfully").css("color", "green").fadeIn().delay(3000).fadeOut();
+                        }else if(response.updated == 0){
+                            $(".displayMessage").html("Error updating product").css("color", "red").fadeIn().delay(3000).fadeOut();
+
+                        }
+                    }
+                    
+                },
+                //log error
+                error: function(xhr, error, status){
+                    console.log("Error details:", {
+                        status: status,
+                        error: error,
+                        response: xhr.responseText
+                    });
+
+                }
+            })
+        })
+    })
+    
+//function to delete product  
+$(document).on("click", "i.deleteProduct", function(e){
+    e.preventDefault();
+    //get the id of the product
+    var uid = $(this).data("id");
+    if(confirm("Are you sure you want to delete this product?")){
+        $.ajax({
+            url:"/github/website/classes/ajax_product.class.php",
+            type: "GET",
+            dataType: "json",
+            data: {id:uid, action:"deleteProduct"},
+            beforeSend: function(){
+                console.log("Waiting");
+            },
+            success:function(res){
+                if(res.delete==1){
+                    //if deleted then display a message
+                    $(".displayMessage").html("Product deleted successfully").css("color", "green").fadeIn().delay(3000).fadeOut();
+                    getpros();
+                    console.log("deleted");
+                }
+            },
+            error: function(xhr, error, status){
+                console.log("Error details:", {
+                    status: status,
+                    error: error,
+                    response: xhr.responseText
+                });
+
+            }
+        })
     }
-}
-//search orders
-$(document).on("keyup", "#searchInput", function(){
+})
+
+//edit product
+$(document).on("click", "i.editProduct", function(){
+    var uid = $(this).data("id");
+    //use the same form to edit product
+    $("#addProductForm").addClass("open");
+
+    $.ajax({
+            url:"/github/website/classes/ajax_product.class.php",
+            type: "GET",
+            dataType: "json",
+            data: {id:uid, action:"editProduct"},
+            beforeSend: function(){
+                console.log("Waiting");
+            },
+            success:function(rows){
+                console.log(rows);
+                if(rows){
+                    //display the product information inside the form when admin clicks edit product and get the product id
+                    $("input[name='proId']").val(rows.id);
+                    $("#name").val(rows.name);
+                    $("#price").val(rows.price);
+                    $("#stock").val(rows.stock);
+                    $("select[name='category']").val(rows.category_id);
+                    $("select[name='status']").val(rows.status);
+                    $("#description").val(rows.description);
+                    if(rows.image) {
+                        $("#oldImage").val(rows.image);
+                        $("#productImage").attr("src", rows.image);
+                    }
+                }
+
+            },
+            error: function(xhr, error, status){
+                console.log("Error details:", {
+                    status: status,
+                    error: error,
+                    response: xhr.responseText
+                });
+
+            }
+        })
+})
+
+
+ //search products
+ $(document).on("keyup", "#searchInput", function(){
         const searchText=$(this).val();
+        //if 1 or more letters in the search bar then search
         if(searchText.length>0){
             $.ajax({
                 url:"/github/website/classes/ajax_product.class.php",
                 type: "GET",
                 dataType: "json",
-                data: {searchQuery:searchText, action:"searchPro"},
-                success:function(response){
+                data: {searchQuery:searchText, action:"searchproduct"},
+                success:function(products){
+                    var productList="";
+                    $.each(products, function(index, product){
+                        //get the value of the prductList use a foreach loop to display rows 
+                        productList+=getproRow(product);
+                    });
                     //display the table
-                    $("#table_body").html(response.data);
+                    $("#table_body").html(productList);
                 },
                 error: function(request, error){
                     console.log(arguments);
@@ -378,33 +387,10 @@ $(document).on("keyup", "#searchInput", function(){
             })
         }else{
             //if search is empty reload the table
-            var productFormData = new FormData();
-            productFormData.append("data_type", "get_products");
-            send_data_files(productFormData);
+            getpros();
         }
     })
-
     
-
-
-    function displayError(message) {
-        
-        var errorDiv = document.getElementById("error-message");
-        if (!errorDiv) {
-            errorDiv = document.createElement("div");
-            errorDiv.id = "error-message";
-            errorDiv.style.color = "red"; 
-            errorDiv.style.margin = "10px 0";
-            document.querySelector(".recent-orders").insertBefore(errorDiv, document.querySelector(".products-header"));
-        }
-        errorDiv.innerHTML = message; 
-        setTimeout(() => {
-            errorDiv.innerHTML = ""; 
-        }, 5000);
-    }
-
-
- 
 
 </script> 
 

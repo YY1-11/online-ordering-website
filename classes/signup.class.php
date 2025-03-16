@@ -1,9 +1,9 @@
 <?php
-
+require_once 'dbh.class.php';
 class Signup extends Dbh{
 
     //method to insert new user into database
-    protected function  setUser($firstName, $lastName,  $email,  $pwd){
+    protected function setUser($firstName, $lastName,  $email,  $pwd){
         $stmt = $this->connect()->prepare("INSERT INTO users(firstName, lastName, email, pwd) VALUES(?, ?, ?, ?);");
         
         //hash password for security

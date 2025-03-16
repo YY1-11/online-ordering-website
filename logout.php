@@ -10,8 +10,9 @@ if(!isset($_SESSION['user_id'])){
 
     <div class="title">
         <h1>Your Account</h1>
+        <div class="displayMessage" style="color:green; font-size: 17px; margin-left: 20px;"></div>
     </div>
-    <div class="displayMessage" style="color:green; font-size: 14px; margin-left: 10px;"></div>
+    
     <div class="info">
         <div class="account-table">
             <div class="account-info">
@@ -20,18 +21,24 @@ if(!isset($_SESSION['user_id'])){
                     <h4>First Name:</h4>
                     <input type="text" id="firstName" value="<?php echo $_SESSION['user_firstName']?>">
                     <button class="edit-btn" data-field="firstName">Edit</button>
+                    <div class="messageFName" id="error-message" style="color:red;"></div>
+
                 </div>
                 <hr>
                 <div class="account-box">
                     <h4>Last Name:</h4>
                     <input type="text" id="lastName" value="<?php echo $_SESSION['user_lastName']; ?>">
                     <button class="edit-btn" data-field="lastName">Edit</button>
+                    <div class="messageLName" id="error-message" style="color:red;"></div>
+
                 </div>
                 <hr>
                 <div class="account-box">
                     <h4>Email:</h4>
                     <input type="text" id="email" value="<?=$_SESSION['user_email']?>">
                     <button class="edit-btn" data-field="email">Edit</button>
+                    <div class="messageEmail" id="error-message" style="color:red;left:63px;"></div>
+
                 </div>
                 <hr>
                 <div class="account-box" style="border-bottom: none;">
@@ -42,7 +49,7 @@ if(!isset($_SESSION['user_id'])){
 
             <form action="includes/logout.inc.php" method="post" class="logout-form" name="logoutForm">
                 <div class="btn-field">
-                    <button id="logoutBtn">Log out</button>
+                    <button id="logoutBtn" class="btns">Log out</button>
                 </div>
             </form>
         </div>
@@ -179,10 +186,19 @@ if(!isset($_SESSION['user_id'])){
                     console.log("Waiting update");
                 },
                 success:function(res){
+                    if(res.messageEmail==1){
+                       $(".messageEmail").html("Invalid email").fadeIn().delay(3000).fadeOut();
+                    }
+                    if(res.messageFName==1){
+                        $(".messageFName").html("Invalid first name").fadeIn().delay(3000).fadeOut();
+                    }
+                    if(res.messageLName==1){
+                        $(".messageLName").html("Invalid last name").fadeIn().delay(3000).fadeOut();
+                    }
                     if(res.update==1){
-                        $(".displayMessage").html("Update success").fadeIn().delay(3000).fadeOut();
+                        $(".displayMessage").html("Update success").css({"color": "green",}).fadeIn().delay(3000).fadeOut();
                     }else{
-                        $(".displayMessage").html("Update failed").fadeIn().delay(3000).fadeOut();
+                        $(".displayMessage").html("Update failed").css({"color": "red",}).fadeIn().delay(3000).fadeOut();
                     }
                 },
                 error: function(request, error){
