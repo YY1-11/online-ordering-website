@@ -18,9 +18,10 @@ class Dbh{
         
     }
 
-
+    //method used to insert, update, delete from the database 
     protected function write($query, $data = array(),$returnId = false){
         $pdo = $this->connect();
+        //use prepare statements for parameterised sql
         $stmt = $pdo->prepare($query);
         $result = $stmt->execute($data);
       
@@ -35,9 +36,11 @@ class Dbh{
 
     }
 
+    //method used to read from the database, all statemnts that use select
     protected function read($query, $data = array()){
         try {
             $pdo = $this->connect();
+            //use prepare statements for parameterised sql
             $stmt = $pdo->prepare($query);
             $stmt->execute($data);
             return $stmt->fetchAll(PDO::FETCH_OBJ);

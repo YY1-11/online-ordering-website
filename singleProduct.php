@@ -39,7 +39,7 @@ if(isset($_GET['error'])){
                 <input type="hidden" name="product_price" class="pprice" value="<?php echo htmlspecialchars($onepro->price); ?>">
               <button type="submit" class="normal addCartBtn" name="addCartBtn" data-product-id ="<?php echo $onepro->id;?>">Add To Cart</button>
             </form>
-
+s
             <button class="normal" onclick="window.location.href='contact.php';">Send Inquiry <i class="fa-solid fa-envelope"></i></button>
             <h4>Product Details</h4>
             <span>

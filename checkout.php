@@ -54,7 +54,7 @@ if(isset($_POST['place_order'])){
             <div class="input-group">
 
                 <div class="input-field2 ">
-                <label>Phone Number</label>
+                <label>Phone Number (required)</label>
                     <input type="tel" name="phone" id="checkout-phone">
                 </div>
                 <p style="color:red; font-size:13px;" class="error"><?php if(isset($error['phone'])){echo $error['phone'];}?></p>
@@ -66,21 +66,21 @@ if(isset($_POST['place_order'])){
                 </div>
                 
                 <div class="input-field2 ">
-                <label>Country</label>
+                <label>Country (required)</label>
                 
                     <input type="text"  name="country" id = "checkout-country">
                 </div>
                 <p style="color:red;font-size:13px;" class="error"><?php if(isset($error['country'])){echo $error['country'];}?></p>
                 
                 <div class="input-field2 ">
-                <label>Town/City</label>
+                <label>Town/City (required)</label>
                     <input type="text" name="city" id = "checkout-city">
                         
                 </div>
                 <p style="color:red;font-size:13px;" class="error"><?php if(isset($error['city'])){echo $error['city'];}?></p>
                 
                 <div class="input-field2 ">
-                <label>Address line 1</label>
+                <label>Address line 1 (required)</label>
                     <input type="text" name="address1" id = "checkout-address1">
                         
                 </div>

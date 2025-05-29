@@ -39,7 +39,7 @@ class Analytics extends Dbh {
     }
 
     public function predictSales(){
-        //calculates the total products sold each day for the last 30 days
+        //calculates the total products sold each day from the last 30 days
         $query = "SELECT DATE(order_date) AS sales_date, SUM(quantity) AS total_sales FROM cart_items WHERE order_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) GROUP BY sales_date ORDER BY sales_date ASC";
         $results = $this->read($query);
        
@@ -113,6 +113,9 @@ class Analytics extends Dbh {
     private function exponentialSmoothing($sales_history, $counter, $alpha, $answer, $days){
         //use exponential smoothing by using historical data to predict future demand where more recent sales have a higher weighted value in the equation
         //exponential smoothing formula: F_t+1 = alphaA_t + (1-alpha) F_t
+        //alpha is the smoothing factor(weight)
+        //A_t is the actual sales at time t
+        //F_t is the forecasted sales at time t 
 
         //if theres no sales history then cant make prediction
         if (empty($sales_history)) {

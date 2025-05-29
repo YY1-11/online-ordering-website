@@ -131,24 +131,11 @@ class Ajax_orders extends Admin{
     
             //if first query executed then do this
             if (!empty($items)) {
-                $productQty =[];
-                //count qty from all cart items with same order id
-                foreach ($items as $item) {
-                    $qty = $item->quantity;
-                    $pro_id = $item->product_id;
-                    
-                    if(isset($productQty[$pro_id])){
-                        $productQty[$pro_id] += $qty;
-        
-                    }else{
-                        $productQty[$pro_id] = $qty;
-                    }
-                }
-                
+              
                 //for all the items in the cart add back the quantity ordered to the stock 
-                foreach($productQty as $productId=>$totalQty){
+                foreach($items as $item){
                     $query2 = "UPDATE products SET stock = stock + :quantity WHERE id=:product_id";
-                    $result2 = $this->write($query2, [':quantity' => $totalQty, ':product_id' => $productId]);
+                    $result2 = $this->write($query2, [':quantity' => $item->quantity, ':product_id' => $item->product_id]);
                 }
                 
                 

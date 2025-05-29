@@ -92,13 +92,14 @@ require_once 'sidemenu.php';
             })
         }
 
-    //onclick event for delete using ajax
+    //onclick event for delete 
     $(document).on("click", "a.deleteUser", function(e){
         e.preventDefault();
         var uid = $(this).data("id");
         if(confirm("Are you sure you want to delete this user?")){
             $.ajax({
-                url:"/github/website/classes/ajax_user.class.php", //sends data to this file, and data is sent back from there
+                //sends data to this file, and data is sent back from there
+                url:"/github/website/classes/ajax_user.class.php", 
                 type: "GET",
                 dataType: "json",
                 data: {id:uid, action:"deleteUser"},

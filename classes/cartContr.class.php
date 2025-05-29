@@ -14,7 +14,8 @@ class CartContr{
    protected $cart;
 
    public function __construct(){
-      //instantiate objects
+      //composition, this class has an instance of product, session storage and cart class
+      //use methods from these classes
       $this->storage = new sessionStorage('cart');
       $this->product = new Product();
       $this->cart = new Cart($this->storage, $this->product);

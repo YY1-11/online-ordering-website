@@ -151,7 +151,7 @@ function createChart(canvasId, labels, key, values,  type, double=false){
         }]
   };
 
-  //this one for double bar chart
+  //this one for the double bar chart
   if(double===true){
     data = {
         labels: labels,

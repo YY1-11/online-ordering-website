@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// require __DIR__ . '/../includes/autoloader.inc.php';
 
 ?>
 

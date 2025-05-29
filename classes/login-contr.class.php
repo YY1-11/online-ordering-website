@@ -5,6 +5,13 @@ class LoginContr extends Login{
     private $pwd;
     private $email;
 
+    public function __construct($pwd, $email){
+        $this->pwd = $pwd;
+        $this->email = $email;
+    }
+
+
+
     public function loginUser(){
         
         if($this->is_input_empty() == false){
@@ -18,12 +25,7 @@ class LoginContr extends Login{
         
     }
 
-    public function __construct($pwd, $email){
-        $this->pwd = $pwd;
-        $this->email = $email;
-    }
-
-
+  
     private function is_input_empty(){
         //check if input is empty
         if(empty($this->email) || empty($this->pwd)){

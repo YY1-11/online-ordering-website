@@ -251,7 +251,7 @@ $(document).ready(function(){
                             $("#" + field + "_error").html(errorMessage).css("color", "red").fadeIn().delay(3000).fadeOut();
                         });
                     }else{
-                        //after admin adds product close the form and remove its contents
+                        //after admin adds product, close the form and remove its contents
                         $("#addProductForm").removeClass("open");
                         $("#addProduct")[0].reset();
                         //recreate the table 

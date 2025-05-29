@@ -36,11 +36,11 @@ if(isset($_GET['error'])){
     <section id="contact">
         <form id="contactForm" method="POST" action="sendEmail.php">
             <h2>Mail Form</h2>
-                <input type="text" name="email" placeholder="Email" required>
+                <input type="text" name="email" placeholder="Email (required)" required>
                 <p style="color:red; margin-left: 367px;" class="error"><?php if(isset($errorEmpty)){echo $errorEmpty;}?></p>
                 <p style="color:red;margin-left: 367px" class="error"><?php if(isset($errorEmail)){echo $errorEmail;}?></p>
 
-                <input type="text" name="name" placeholder="Name" required>
+                <input type="text" name="name" placeholder="Name (required)" required>
                 <p style="color:red;margin-left: 367px" class="error"><?php if(isset($errorEmpty)){echo $errorEmpty;}?></p>
                 <p style="color:red;margin-left: 367px" class="error"><?php if(isset($invalidname)){echo $invalidname;}?></p>
 
@@ -48,11 +48,11 @@ if(isset($_GET['error'])){
                 <input type="text" name="company" placeholder="Company Name (if applicable)">
                 <p style="color:red;margin-left: 367px" class="error"><?php if(isset($errorEmpty)){echo $errorEmpty;}?></p>
 
-                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <input type="tel" name="phone" placeholder="Phone Number (required)" required>
                 <p style="color:red;margin-left: 367px" class="error"><?php if(isset($errorEmpty)){echo $errorEmpty;}?></p>
                 <p style="color:red;margin-left: 367px" class="error"><?php if(isset($invalidPhone)){echo $invalidPhone;}?></p>
 
-                <textarea name="message" placeholder="Message" class="contact-inputs" required></textarea>
+                <textarea name="message" placeholder="Message (required)" class="contact-inputs" required></textarea>
                 <p style="color:red;margin-left: 367px" class="error"><?php if(isset($errorEmpty)){echo $errorEmpty;}?></p>
 
                 <button type="submit" style="margin-bottom: 40px;">Submit</button>

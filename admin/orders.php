@@ -63,6 +63,7 @@ require_once 'sidemenu.php';
         return orderRow;
     }
 
+    //send information through ajax, when information is sent back, create the orders table
     function getOrders(){
             $.ajax({
                 url:"/github/website/classes/ajax_orders.class.php",

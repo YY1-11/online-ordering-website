@@ -35,7 +35,7 @@ require_once 'layouts/header.php';
 
     <section class="section-container info-container">
         <div class="info-image">
-            <img src="admin/img/our-company.png">
+            <img src="admin/img/image3.png">
         </div>
         <div class="info-content">
             <h2 class="section-header">Our Company</h2>

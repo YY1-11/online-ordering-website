@@ -45,9 +45,9 @@ class Product extends Dbh{
         $this->price = (float)$price;
     }
 
-    public function getStock(){
-        return $this->stock;
-    }
+    // public function getStock(){
+    //     return $this->stock;
+    // }
 
     public function setStock($stock){
         $this->stock = (int)$stock;
