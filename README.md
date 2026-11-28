@@ -17,4 +17,20 @@ A trial online ordering site built for Tinco HK, a company that sells industrial
 - Search for specific users or products
 - Generate graphs to show business trends 
 
+## Screenshots
+
+### Product Page
+![Product Page](screenshots/productpage.png)
+
+### Shopping Cart
+![Shopping Cart](screenshots/shoppingcart.png)
+
+### Order Confirmation
+![Order Confirmation](screenshots/invoice.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/dashboard.png)
+
+### Sales Analytics
+![Sales Analytics](screenshots/analytics.png)
 
